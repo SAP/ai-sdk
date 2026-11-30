@@ -1,0 +1,1 @@
+"use strict";(Array.isArray(globalThis.webpackChunksap_ai_sdk_documentation)?globalThis.webpackChunksap_ai_sdk_documentation:globalThis.webpackChunksap_ai_sdk_documentation=[]).push([[4323],{28560(a){a.exports=JSON.parse('{"metadata":{"permalink":"/ai-sdk/blog","page":1,"postsPerPage":10,"totalPages":1,"totalCount":0,"blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
