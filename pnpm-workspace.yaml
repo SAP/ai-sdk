@@ -1,6 +1,6 @@
 # Supply-chain hardening: block fresh/compromised publishes and un-allowlisted
 # build scripts. Settings-only workspace file (single package, no `packages:`
-# list). Inspired by the main ai-sdk-js repo. Rationale tracked in issue #724.
+# list). Inspired by the main ai-sdk-js repo.
 
 # Wait 4 days before a newly published version is installable, so a compromised
 # release has a cooldown window before it can enter the lockfile.
