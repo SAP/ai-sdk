@@ -23,8 +23,8 @@ Add or change an article and create a pull request.
 - Consider the following commands (1) to install node dependencies and (2) to serve the continuously generated site:
 
   ```bash
-  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" node:lts-alpine -c "corepack enable && pnpm install --frozen-lockfile"
-  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" -p 3000:3000 node:lts-alpine -c "corepack enable && pnpm start -- --port 3000 --host 0.0.0.0"
+  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" node:lts-alpine -c "npm i -g pnpm@12.23.0 && pnpm install --frozen-lockfile"
+  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" -p 3000:3000 node:lts-alpine -c "npm i -g pnpm@12.23.0 && pnpm start -- --port 3000 --host 0.0.0.0"
   ```
 
 <!-- vale off -->

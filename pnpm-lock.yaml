@@ -178,7 +178,7 @@ snapshots:
 lockfileVersion: '9.0'
 
 settings:
-  autoDedupe: false
+  autoDedupe: true
   autoInstallPeers: true
   dedupeInjectedDeps: true
   dedupePeerDependents: true
@@ -253,6 +253,9 @@ importers:
       '@langchain/core':
         specifier: 1.5.1
         version: 1.5.1(openai@7.65.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0)
+      '@langchain/langgraph':
+        specifier: 1.7.5
+        version: 1.7.5(@langchain/core@1.5.1(openai@7.65.0(ws@8.23.0)(zod@4.6.7))(ws@8.23.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
       '@sap-ai-sdk/ai-api':
         specifier: canary
         version: 2.18.1-20261201130341.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -280,15 +283,30 @@ importers:
       '@sap-ai-sdk/orchestration':
         specifier: canary
         version: 2.18.1-20261201130341.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@sap-ai-sdk/prompt-registry':
+        specifier: canary
+        version: 2.18.1-20261201130341.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@sap-ai-sdk/rpt':
         specifier: canary
         version: 2.18.1-20261201130341.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@sap-ai-sdk/tabpfn':
         specifier: canary
         version: 2.16.1-20261201130341.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@sap-cloud-sdk/connectivity':
+        specifier: 4.10.0
+        version: 4.10.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@sap-cloud-sdk/http-client':
+        specifier: 4.10.0
+        version: 4.10.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+      '@sap-cloud-sdk/resilience':
+        specifier: 4.10.0
+        version: 4.10.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@typescript/native':
         specifier: npm:typescript@7.0.2
         version: typescript@7.0.2
+      '@typescript/old':
+        specifier: npm:typescript@6.0.3
+        version: typescript@6.0.3
       assert:
         specifier: 2.1.0
         version: 2.1.0
@@ -316,6 +334,9 @@ importers:
       typescript:
         specifier: npm:@typescript/typescript6@6.0.2
         version: '@typescript/typescript6@6.0.2'
+      unist-util-visit:
+        specifier: 5.2.0
+        version: 5.2.0
       zod:
         specifier: 4.6.7
         version: 4.6.7
