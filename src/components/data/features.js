@@ -345,7 +345,8 @@ export const features = [
       status: NO
     },
     js: {
-      status: NO
+      status: YES,
+      docsLink: `[docs](${baseUrl}/js/anthropic/anthropic#messages) (Anthropic only)`
     },
     python: {
       status: YES,
@@ -358,7 +359,8 @@ export const features = [
       status: NO
     },
     js: {
-      status: NO
+      status: YES,
+      docsLink: `[docs](${baseUrl}/js/anthropic/anthropic#streaming) (Anthropic only)`
     },
     python: {
       status: YES,
