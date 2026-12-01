@@ -433,6 +433,19 @@ export const features = [
     }
   },
   {
+    name: '[TabPFN](https://help.sap.com/docs/sap-ai-core/generative-ai/tabpfn?locale=en-US)',
+    java: {
+      status: NO
+    },
+    js: {
+      status: YES,
+      docsLink: `[docs](${baseUrl}/js/tabular-ai/tabpfn)`
+    },
+    python: {
+      status: NO
+    }
+  },
+  {
     name: 'Context Registry',
     java: {
       status: NO

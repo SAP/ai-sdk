@@ -59,6 +59,7 @@ export default {
       label: 'Tabular AI',
       items: [
         'tabular-ai/rpt',
+        'tabular-ai/tabpfn',
         'tabular-ai/context-registry',
         'tabular-ai/tabular-orchestration'
       ]
