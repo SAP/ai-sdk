@@ -49,7 +49,8 @@ In the table below, you can see which models and vendor specific langchain packa
 
 There are different ways to configure the SAP AI Core access (listed in order of precedence):
 
-- environment variables
+- individual environment variables
+- single `AICORE_SERVICE_KEY` environment variable
 - (profile) configuration file
 - from VCAP_SERVICES environment variable, if it exists
 
@@ -76,6 +77,22 @@ as an alternative to client secret.
 - `AICORE_KEY_FILE_PATH`: This is the path to the file which holds the X.509 key.
 - `AICORE_CERT_STR`: This is the content of the X.509 certificate as a string.
 - `AICORE_KEY_STR`: This is the content of the X.509 key as a string.
+
+### AICORE_SERVICE_KEY environment variable
+
+If you have an SAP AI Core service key (downloaded from BTP), you can pass it as a single environment variable instead of setting each credential separately. The SDK extracts
+`clientid`, `clientsecret`, `url`, and `AI_API_URL` from it automatically. You still need to set `AICORE_RESOURCE_GROUP` separately, as the resource group is not part of the service key.
+
+```bash
+export AICORE_SERVICE_KEY='{
+  "serviceurls": {
+    "AI_API_URL": "https://api.ai.* * *.cfapps.sap.hana.ondemand.com"
+  },
+  "clientid": "* * * ",
+  "clientsecret": "* * * ",
+  "url": "https://* * * .authentication.sap.hana.ondemand.com"
+}'
+```
 
 ### Configuration files
 
@@ -109,6 +126,14 @@ or
 
 ```json
 {
+  "AICORE_SERVICE_KEY": "{\"serviceurls\":{\"AI_API_URL\":\"https://api.ai.***.cfapps.sap.hana.ondemand.com\"},\"clientid\":\"***\",\"clientsecret\":\"***\",\"url\":\"https:/
+/***.authentication.sap.hana.ondemand.com\"}",
+  "AICORE_RESOURCE_GROUP": "***"
+}
+```
+
+```json
+{
   "AICORE_AUTH_URL": "https://***.authentication.cert.sap.hana.ondemand.com",
   "AICORE_CLIENT_ID": "***",
   "AICORE_CERT_FILE_PATH": "***/cert.pem",
@@ -129,6 +154,26 @@ or
   "AICORE_RESOURCE_GROUP": "***",
   "AICORE_BASE_URL": "https://api.ai.***.cfapps.sap.hana.ondemand.com/v2"
 }
+```
+
+## Custom Headers
+
+The SDK supports adding custom HTTP headers to your requests.
+
+```python
+from gen_ai_hub.proxy import get_proxy_client
+
+proxy_client = get_proxy_client('gen-ai-hub')
+proxy_client.set_headers_addition(headers={
+    'X-Custom-Header': 'my-value'
+})
+```
+
+```python
+from gen_ai_hub.proxy.gen_ai_hub_proxy import temporary_headers_addition
+
+with temporary_headers_addition(headers={'X-Custom-Header': 'my-value'}):
+    result = service.run(placeholder_values={'input': 'Hello!'})
 ```
 
 ## Usage
