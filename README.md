@@ -19,8 +19,8 @@ Find it here:
   We recommend the latest LTS version of node.js.
   Check your version with `node -v`.
   You can use [`nvm`](https://github.com/nvm-sh/nvm) for managing multiple Node versions on a single machine.
-- Run `npm install`
-- Run `npm start`
+- Run `pnpm install`
+- Run `pnpm start`
 - The SAP Cloud SDK for AI documentation portal should open in a new browser window
 
 ### How To Document

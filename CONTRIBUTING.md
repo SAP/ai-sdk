@@ -9,8 +9,8 @@
 
 ## Hosting the Documentation Locally
 
-- Run `npm install`
-- Run `npm start`
+- Run `pnpm install`
+- Run `pnpm start`
 - The SAP Cloud SDK for AI documentation portal should open in a new browser window
 
 ### How To Document
@@ -23,8 +23,8 @@ Add or change an article and create a pull request.
 - Consider the following commands (1) to install node dependencies and (2) to serve the continuously generated site:
 
   ```bash
-  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" node:alpine3.10 -c "npm ci"
-  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" -p 3000:3000 node:alpine3.10 -c "npm run start -- --port 3000 --host 0.0.0.0"
+  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" node:lts-alpine -c "corepack enable && pnpm install --frozen-lockfile"
+  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" -p 3000:3000 node:lts-alpine -c "corepack enable && pnpm start -- --port 3000 --host 0.0.0.0"
   ```
 
 <!-- vale off -->
@@ -76,13 +76,13 @@ Please use [Oxlint](https://oxc.rs/docs/guide/usage/linter/) and [Prettier](http
 
 ```bash
 # Install dependencies including Oxlint and Prettier
-npm install
+pnpm install
 
 # Run Oxlint and Prettier
-npm run lint
+pnpm lint
 
 # Fix Oxlint and Prettier issues automatically
-npm run lint:fix
+pnpm lint:fix
 ```
 
 ### External Grammar Checker

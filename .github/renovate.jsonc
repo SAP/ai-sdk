@@ -3,5 +3,14 @@
   "extends": [
   	"github>sap/ai-sdk-js//.github/renovate.jsonc",
   	"group:docusaurusMonorepo"
-  ]
+  ],
+  // Replaces the removed `update-js-sdk-deps` workflow: the `@sap-ai-sdk/*`
+  // devDependencies are pinned to the `canary` dist-tag, so only a lockfile
+  // re-resolution pulls newer canary builds. The inherited config already
+  // sets `minimumReleaseAge: null` for `@sap-ai-sdk/**`; pnpm's
+  // `minimumReleaseAgeExclude` enforces the same at install time.
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 6am on monday"]
+  }
 }

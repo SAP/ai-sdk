@@ -1,0 +1,55 @@
+# Supply-chain hardening: block fresh/compromised publishes and un-allowlisted
+# build scripts. Settings-only workspace file (single package, no `packages:`
+# list). Inspired by the main ai-sdk-js repo. Rationale tracked in issue #724.
+
+# Wait 4 days before a newly published version is installable, so a compromised
+# release has a cooldown window before it can enter the lockfile.
+minimumReleaseAge: 5760
+minimumReleaseAgeExclude:
+  # Our own packages publish fresh canary builds daily and must not be delayed.
+  - '@sap-ai-sdk/*'
+
+# Reject dependencies pulled from git/http/file instead of the registry.
+blockExoticSubdeps: true
+
+# Refuse to resolve a package to a version older than one already in the lockfile.
+trustPolicy: no-downgrade
+
+# Record resolution-affecting settings (dedupe/peer behaviour) in the lockfile
+# for reproducible installs. NB: the security settings above are NOT written to
+# the lockfile — they live only here and are enforced only when the lock is
+# (re)resolved (local dev, renovate lockFileMaintenance), not on CI's
+# --frozen-lockfile install, which just materializes the already-vetted lock.
+lockfile:
+  includeResolutionSettings: true
+
+# Dependency lifecycle scripts stay blocked by default (the point of the
+# migration). No package here needs its build script to run, so every flagged
+# one is explicitly set to `false` (acknowledged, not built) — matching the
+# main ai-sdk-js repo's `allowBuilds` convention. Set a package to `true` here
+# ONLY after confirming the build genuinely needs its script to run.
+# ⚠️ NEVER set `true` for any package covered by minimumReleaseAgeExclude above
+# (e.g. `@sap-ai-sdk/*`): no release-age quarantine + an allowed install script
+# = install-time code execution from a hijacked fresh/canary publish.
+allowBuilds:
+  core-js: false # funding banner only
+  '@tanstack/react-table': false # no runtime build needed
+
+# Docusaurus preset-classic resolves swizzled theme components against
+# transitive deps (search/algolia) that pnpm's isolated store would hide from
+# the project root. Each entry below is public-hoisted to the root node_modules;
+# everything else stays isolated. '*prettier*' kept so prettier-plugin-java
+# resolves for lint. See https://pnpm.io/settings/node-modules#publichoistpattern
+publicHoistPattern:
+  - '*docusaurus*'
+  - '@docsearch/*'
+  - '*prettier*'
+  - 'unist-util-visit' # imported by scripts/remark-plugin-strip-twoslash.js
+  - '@typescript/old' # TS lib dir twoslash needs in scripts/check-docs-js-types.js
+  # Doc examples (twoslash type-check) import these transitively-present
+  # packages without declaring them; npm's flat layout hoisted them to root.
+  # Public-hoist to preserve that resolution under pnpm's isolated store.
+  - '@sap-ai-sdk/*'
+  - '@sap-cloud-sdk/*'
+  - '@langchain/*'
+  - 'webpack' # webpack's persistent cache resolves itself from the project root
