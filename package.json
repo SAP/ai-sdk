@@ -54,6 +54,7 @@
     "@sap-ai-sdk/orchestration": "canary",
     "@sap-ai-sdk/rpt": "canary",
     "@sap-ai-sdk/tabular-orchestration": "canary",
+    "@sap-ai-sdk/tabpfn": "canary",
     "assert": "2.1.0",
     "langchain": "1.6.8",
     "openai": "7.65.0",
