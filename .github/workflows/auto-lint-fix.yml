@@ -30,7 +30,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           token: ${{ steps.app-token.outputs.token }}
       - name: Set up pnpm and Node
-        uses: ./.github/actions/setup
+        uses: $/.github/actions/setup
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
       - run: pnpm lint:fix
