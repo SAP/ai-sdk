@@ -70,7 +70,7 @@
     "twoslash": "0.3.9",
     "typescript": "npm:@typescript/typescript6@6.0.2",
     "@typescript/native": "npm:typescript@7.0.2",
-    "@typescript/old": "npm:typescript@7.0.2",
+    "@typescript/old": "npm:@typescript/typescript6@6.0.2",
     "unist-util-visit": "5.2.0",
     "zod": "4.6.7"
   },

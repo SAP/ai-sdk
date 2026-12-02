@@ -305,8 +305,8 @@ importers:
         specifier: npm:typescript@7.0.2
         version: typescript@7.0.2
       '@typescript/old':
-        specifier: npm:typescript@7.0.2
-        version: typescript@7.0.2
+        specifier: npm:@typescript/typescript6@6.0.2
+        version: '@typescript/typescript6@6.0.2'
       assert:
         specifier: 2.1.0
         version: 2.1.0
