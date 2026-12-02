@@ -50,7 +50,7 @@ jobs:
       - name: Set up pnpm and Node
         uses: ./.github/actions/setup
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+        run: pnpm install --frozen-lockfile
       - name: ESlint and Prettier
         run: pnpm lint
       - name: Check docs-js types
@@ -68,6 +68,6 @@ jobs:
       - name: Set up pnpm and Node
         uses: ./.github/actions/setup
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+        run: pnpm install --frozen-lockfile
       - name: Build docs
         run: pnpm build

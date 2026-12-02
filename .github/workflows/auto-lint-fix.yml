@@ -32,7 +32,7 @@ jobs:
       - name: Set up pnpm and Node
         uses: $/.github/actions/setup
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+        run: pnpm install --frozen-lockfile
       - run: pnpm lint:fix
       - name: Commit changes if needed
         env:
