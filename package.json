@@ -60,7 +60,7 @@
     "@sap-cloud-sdk/connectivity": "4.10.0",
     "@sap-cloud-sdk/http-client": "4.10.0",
     "@sap-cloud-sdk/resilience": "4.10.0",
-    "@types/node": "^24.19.4",
+    "@types/node": "24.19.4",
     "@typescript/native": "npm:typescript@7.0.2",
     "assert": "2.1.0",
     "langchain": "1.6.8",
