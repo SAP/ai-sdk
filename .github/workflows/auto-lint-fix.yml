@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Generate GitHub App token
         id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        uses: actions/create-github-app-token@v3.4.0
         with:
           client-id: ${{ secrets.SAP_AI_SDK_BOT_CLIENT_ID }}
           private-key: ${{ secrets.SAP_AI_SDK_BOT_PRIVATE_KEY }}
@@ -24,15 +24,18 @@ jobs:
           repositories: ai-sdk
           permission-contents: write
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.ref }}
           token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: true
       - name: Set up pnpm and Node
-        uses: $/.github/actions/setup
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: pnpm/setup@v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
       - run: pnpm lint:fix
       - name: Commit changes if needed
         env:
