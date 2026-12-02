@@ -14,7 +14,9 @@ jobs:
       pull-requests: write # for review-dog comments
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Determine Changed Files
         id: changed-files
         env:
@@ -24,17 +26,17 @@ jobs:
           changed_files="${all_files//$'\n'/,}"
 
           echo "[DEBUG] Following files have been changed: $changed_files"
-          echo "changed-files=$changed_files" >> $GITHUB_OUTPUT
+          echo "changed-files=$changed_files" >> "$GITHUB_OUTPUT"
 
           docs_js_changed=$(gh pr view ${{ github.event.pull_request.number }} --json files --jq '[.files.[] | select((.path | startswith("docs-js/")) or .path == "package.json")] | length')
-          echo "docs-js-changed=$docs_js_changed" >> $GITHUB_OUTPUT
+          echo "docs-js-changed=$docs_js_changed" >> "$GITHUB_OUTPUT"
       - name: Vale Linter
         # vale fails if the PR is too large, e.g. when updating API docs
         if: ${{ github.event.pull_request.changed_files < 100 && steps.changed-files.outputs.changed-files != '' }}
         env:
           # Required
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-        uses: vale-cli/vale-action@518a9136acc6e6668ce7c00d367051e0941e87ff # v3.0.0
+        uses: vale-cli/vale-action@v3.0.0
         with:
           # version of 'vale' to use
           # see https://github.com/vale-cli/vale for all releases
@@ -48,9 +50,11 @@ jobs:
           # let review dog fail if there are errors
           fail_on_error: true
       - name: Set up pnpm and Node
-        uses: $/.github/actions/setup
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: pnpm/setup@v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
       - name: ESlint and Prettier
         run: pnpm lint
       - name: Check docs-js types
@@ -64,10 +68,14 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - name: Set up pnpm and Node
-        uses: $/.github/actions/setup
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        uses: pnpm/setup@v3.2.0
+        with:
+          runtime: node@26
+          cache: true
+          require-lockfile: true
       - name: Build docs
         run: pnpm build
