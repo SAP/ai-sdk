@@ -285,7 +285,7 @@ ChatModel client = new OrchestrationChatModel();
 OrchestrationModuleConfig config = new OrchestrationModuleConfig(GPT_4O_MINI);
 
 var ref =
-    PromptTemplate.reference()
+    com.sap.ai.sdk.orchestration.PromptTemplate.reference()
         .byScenario("test")
         .name("test")
         .version("0.0.1")
