@@ -268,7 +268,7 @@ OrchestrationModuleConfig config = new OrchestrationModuleConfig(GPT_4O_MINI);
 var schema = ResponseJsonSchema.fromType(Translation.class);
 
 var sdkTemplate =
-    PromptTemplate.create(Message.user("What is '{{ ?word }}' in {{ ?language }}?"))
+    com.sap.ai.sdk.orchestration.PromptTemplate.create(Message.user("What is '{{ ?word }}' in {{ ?language }}?"))
         .withInputParameters(Map.of("word", "apple", "language", "German"))
         .withJsonSchemaResponse(schema);
 
