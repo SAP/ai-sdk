@@ -15,7 +15,7 @@
 
 
 <script>window.__COPY_PAGE_BUTTON_OPTIONS__={customStyles:{},generateMarkdownRoutes:!1,placement:"auto",mcpServer:null,id:"default"}</script><link rel="stylesheet" href="/ai-sdk/assets/css/styles.dbbe3e5a.css">
-<script src="/ai-sdk/assets/js/runtime~main.43af2995.js" defer="defer"></script>
+<script src="/ai-sdk/assets/js/runtime~main.b87dbc51.js" defer="defer"></script>
 <script src="/ai-sdk/assets/js/main.68a3fea6.js" defer="defer"></script>
 </head>
 <body>
@@ -31,20 +31,42 @@ It will help you:</p>
 <li class="">Keep up with the latest changes in SAP ecosystem</li>
 <li class="">Protect yourself from bugs and breaking changes in the future</li>
 </ul>
+<h2 class="anchor anchorTargetStickyNavbar_Ryob" id="210---december-03-2026">2.1.0 - December 03, 2026<a href="#210---december-03-2026" class="hash-link" aria-label="Direct link to 2.1.0 - December 03, 2026" title="Direct link to 2.1.0 - December 03, 2026" translate="no">​</a></h2>
+<p><a href="https://github.com/SAP/ai-sdk-java/releases/tag/rel%2F2.1.0" target="_blank" rel="noopener noreferrer" class="">All Release Changes</a></p>
+<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-compatibility-notes">🔧 Compatibility Notes<a href="#-compatibility-notes" class="hash-link" aria-label="Direct link to 🔧 Compatibility Notes" title="Direct link to 🔧 Compatibility Notes" translate="no">​</a></h3>
+<ul>
+<li class="">The SDK is verified to build against these minimum supported dependency versions: SAP Cloud SDK <code>5.28.0</code>, Jackson <code>2.18.0</code> (<code>jackson-annotations</code> <code>2.22</code>), Apache HttpComponents <code>5.4.2</code>, SLF4J <code>2.0.0</code>, Spring AI <code>2.0.0</code> (optional).</li>
+<li class="">[Orchestration] Structured output with the Spring AI integration is now configured via Spring AI&#x27;s <code>useProviderStructuredOutput()</code> on the <code>entity(...)</code> call. See the <a class="" href="/ai-sdk/docs/java/migration-guide">migration guide</a> for the v1 → v2 change.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-new-functionality">✨ New Functionality<a href="#-new-functionality" class="hash-link" aria-label="Direct link to ✨ New Functionality" title="Direct link to ✨ New Functionality" translate="no">​</a></h3>
+<ul>
+<li class="">[Orchestration] Added new models <code>SAP_ABAP_2</code> and <code>QWEN_3_8_FLASH</code> to <code>OrchestrationAiModel</code>.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-improvements">📈 Improvements<a href="#-improvements" class="hash-link" aria-label="Direct link to 📈 Improvements" title="Direct link to 📈 Improvements" translate="no">​</a></h3>
+<ul>
+<li class="">[Core] Added <code>CoreApi.availableAiModels()</code> convenience methods to make model discovery more visible. Both the scenario ID (<code>&quot;foundation-models&quot;</code>) and resource group (<code>&quot;default&quot;</code>) are pre-filled by default. Use <code>availableAiModels(scenarioId, resourceGroup)</code> to specify custom values.</li>
+<li class="">[Orchestration] Added <code>ResponseJsonSchema.fromString(String jsonSchema, String name)</code> to build a response schema from a raw JSON schema string.</li>
+<li class="">[Orchestration] [OpenAI] <a class="" href="/ai-sdk/docs/java/orchestration/chat-completion#exception-and-error-handling"><code>OrchestrationClientException.getHttpRequest()</code></a> and <a class="" href="/ai-sdk/docs/java/foundation-models/openai/chat-completion#exception-and-error-handling"><code>OpenAiClientException.getHttpRequest()</code></a> now return the request that caused the exception, if available. This is useful for debugging and logging purposes.</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-fixed-issues">🐛 Fixed Issues<a href="#-fixed-issues" class="hash-link" aria-label="Direct link to 🐛 Fixed Issues" title="Direct link to 🐛 Fixed Issues" translate="no">​</a></h3>
+<ul>
+<li class="">[Orchestration] Token usage reported in <code>ChatResponse</code> metadata now correctly accumulates across all internal tool-call rounds when using <code>OrchestrationChatModel</code>.</li>
+<li class="">[Orchestration] <code>OrchestrationClient.executeRequest()</code> is now <code>protected</code> instead of <code>package-private</code>. It was <code>public</code> in v1.</li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_Ryob" id="200---october-20-2026">2.0.0 - October 20, 2026<a href="#200---october-20-2026" class="hash-link" aria-label="Direct link to 2.0.0 - October 20, 2026" title="Direct link to 2.0.0 - October 20, 2026" translate="no">​</a></h2>
 <p><a href="https://github.com/SAP/ai-sdk-java/releases/tag/rel%2F2.0.0" target="_blank" rel="noopener noreferrer" class="">All Release Changes</a></p>
-<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-compatibility-notes">🔧 Compatibility Notes<a href="#-compatibility-notes" class="hash-link" aria-label="Direct link to 🔧 Compatibility Notes" title="Direct link to 🔧 Compatibility Notes" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-compatibility-notes-1">🔧 Compatibility Notes<a href="#-compatibility-notes-1" class="hash-link" aria-label="Direct link to 🔧 Compatibility Notes" title="Direct link to 🔧 Compatibility Notes" translate="no">​</a></h3>
 <p>See the <a class="" href="/ai-sdk/docs/java/migration-guide">migration guide</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-new-functionality">✨ New Functionality<a href="#-new-functionality" class="hash-link" aria-label="Direct link to ✨ New Functionality" title="Direct link to ✨ New Functionality" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-new-functionality-1">✨ New Functionality<a href="#-new-functionality-1" class="hash-link" aria-label="Direct link to ✨ New Functionality" title="Direct link to ✨ New Functionality" translate="no">​</a></h3>
 <ul>
 <li class="">[Orchestration] Added new models <code>GPT_51</code>, <code>GPT_6_ASTRA</code>, <code>GPT_6_LUNA</code>, <code>GPT_61_SOL</code>, and <code>QWEN_3_8_MAX</code> to <code>OrchestrationModel</code>.</li>
 <li class="">[OpenAI] Added new models <code>GPT_51</code>, <code>GPT_6_ASTRA</code>, <code>GPT_6_LUNA</code>, <code>GPT_61_SOL</code> to <code>OpenAiModel</code>.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Ryob" id="200-m1---september-25-2026">2.0.0-M1 - September 25, 2026<a href="#200-m1---september-25-2026" class="hash-link" aria-label="Direct link to 2.0.0-M1 - September 25, 2026" title="Direct link to 2.0.0-M1 - September 25, 2026" translate="no">​</a></h2>
 <p><a href="https://github.com/SAP/ai-sdk-java/releases/tag/rel%2F2.0.0-M1" target="_blank" rel="noopener noreferrer" class="">All Release Changes</a></p>
-<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-compatibility-notes-1">🔧 Compatibility Notes<a href="#-compatibility-notes-1" class="hash-link" aria-label="Direct link to 🔧 Compatibility Notes" title="Direct link to 🔧 Compatibility Notes" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-compatibility-notes-2">🔧 Compatibility Notes<a href="#-compatibility-notes-2" class="hash-link" aria-label="Direct link to 🔧 Compatibility Notes" title="Direct link to 🔧 Compatibility Notes" translate="no">​</a></h3>
 <p>See the <a class="" href="/ai-sdk/docs/java/migration-guide">migration guide</a>.</p>
-<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-new-functionality-1">✨ New Functionality<a href="#-new-functionality-1" class="hash-link" aria-label="Direct link to ✨ New Functionality" title="Direct link to ✨ New Functionality" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Ryob" id="-new-functionality-2">✨ New Functionality<a href="#-new-functionality-2" class="hash-link" aria-label="Direct link to ✨ New Functionality" title="Direct link to ✨ New Functionality" translate="no">​</a></h3>
 <ul>
 <li class="">[Orchestration] Added <code>GEMINI_3_8_FLASH</code> and <code>GPT_51</code> to model list in <code>OrchestrationAiModel</code>.</li>
 <li class="">[OpenAI] Added <code>GPT_51</code> to model list in <code>OpenAiModel</code>.</li>
