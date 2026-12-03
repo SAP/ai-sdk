@@ -11,6 +11,7 @@ Find it here:
 
 - [JavaScript/TypeScript](https://github.com/SAP/ai-sdk-js).
 - [Java](https://github.com/SAP/ai-sdk-java).
+- [Python](https://github.com/SAP/ai-sdk-python).
 
 ## Requirements and Setup
 
@@ -18,8 +19,8 @@ Find it here:
   We recommend the latest LTS version of node.js.
   Check your version with `node -v`.
   You can use [`nvm`](https://github.com/nvm-sh/nvm) for managing multiple Node versions on a single machine.
-- Run `npm install`
-- Run `npm start`
+- Run `pnpm install`
+- Run `pnpm start`
 - The SAP Cloud SDK for AI documentation portal should open in a new browser window
 
 ### How To Document
@@ -31,6 +32,7 @@ Add or change an article and create a pull request.
 
 - [SAP Cloud SDK for AI Java](https://github.com/SAP/ai-sdk/issues)
 - [SAP Cloud SDK for AI JavaScript / TypeScript](https://github.com/SAP/ai-sdk-js/issues)
+- [SAP Cloud SDK for AI Python](https://github.com/SAP/ai-sdk-python/issues)
 - [Documentation portal](https://sap.github.io/ai-sdk/)
 
 ## Contributing

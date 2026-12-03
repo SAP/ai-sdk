@@ -152,6 +152,18 @@ export default {
             {
               label: 'PyPI',
               href: 'https://pypi.org/project/sap-ai-sdk-gen/'
+            },
+            {
+              label: 'GitHub',
+              href: 'https://github.com/SAP/ai-sdk-python'
+            },
+            {
+              label: 'Sample Code',
+              href: 'https://github.com/SAP/ai-sdk-python/tree/main/sample-code'
+            },
+            {
+              label: 'Support',
+              to: 'docs/overview/get-support'
             }
           ]
         },
@@ -165,6 +177,10 @@ export default {
             {
               label: 'SAP Cloud SDK (JavaScript) - GitHub',
               href: 'https://github.com/SAP/cloud-sdk-js'
+            },
+            {
+              label: 'SAP Cloud SDK (Python) - GitHub',
+              href: 'https://github.com/SAP/ai-sdk-python'
             },
             {
               label: 'SAP Cloud SDK Documentation',
@@ -213,16 +229,16 @@ export default {
         routeBasePath: 'docs/java',
         sidebarPath: './sidebarsDocsJava.js',
         remarkPlugins: [remarkEnforceMdxLinks],
-        lastVersion: 'v1',
+        lastVersion: 'current',
         versions: {
           current: {
             label: 'v2',
-            banner: 'unreleased',
+            banner: 'none',
             badge: false
           },
           v1: {
             label: 'v1',
-            banner: 'none',
+            banner: 'unmaintained',
             badge: false
           }
         }
@@ -360,6 +376,14 @@ export default {
           {
             from: '/docs/js/guides/connecting-to-ai-core',
             to: '/docs/js/connecting-to-ai-core'
+          },
+          {
+            from: '/docs/js/rpt',
+            to: '/docs/js/tabular-ai/rpt'
+          },
+          {
+            from: '/docs/js/foundation-models/openai/batch',
+            to: '/docs/js/ai-core/batch'
           },
           // SEO slug renames
           {
