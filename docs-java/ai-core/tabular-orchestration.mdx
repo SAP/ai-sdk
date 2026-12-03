@@ -104,7 +104,7 @@ Before you can make a prediction, you need to setup tabular data contexts:
 Manage data destinations (S3 Bucket, Google Cloud Storage, Hana Data lake) for unified data source integration.
 
 ```java
-DataDestinationsApi dataDestinationClient = new TabularClient().dataDestinations();
+DataDestinationsApi dataDestinationClient = new ContextRegistryClient().dataDestinations();
 
 var request =
     HDLDataDestinationCreateRequest.create()
@@ -132,7 +132,7 @@ Please find more to the example in [the sample application](https://github.com/S
 Manage tabular artifacts for structured files from data destinations.
 
 ```java
-TabularArtifactsApi tabularArtifactsClient = new TabularClient().tabularArtifacts();
+TabularArtifactsApi tabularArtifactsClient = new ContextRegistryClient().tabularArtifacts();
 
 var productEntityElements =
     Map.of(
@@ -170,7 +170,7 @@ Please find more to the example in [the sample application](https://github.com/S
 Manage scenario configurations for context selection.
 
 ```java
-ScenarioConfigurationManagerApi scenariosClient = new TabularClient().scenarioConfiguration();
+ScenarioConfigurationManagerApi scenariosClient = new ContextRegistryClient().scenarioConfiguration();
 
 var request =
     CreateScenarioConfiguration.create()
@@ -188,22 +188,19 @@ Please find more to the example in [the sample application](https://github.com/S
 Predict missing targets in tabular data using a deployed Tabular Foundation Model.
 
 ```java
-PredictApi predictClient = new TabularClient().predict();
+PredictApi predictClient = new TabularOrchestrationClient().predict();
 
 var request =
     PredictRequest.create()
-        .modelName(TFMEnum._1_5)
-        .scenarioConfigName("tabular-scenario")
+        .modelName(SAP_RPT_1_6)
         .predictionConfig(
             PredictionConfig.create()
                 .targetColumns(
                     TargetColumn.create().name("salesgroup").taskType(CLASSIFICATION)))
+        .scenarioConfigName(scenarioConfigName)
         .contextSelectionConfig(
             ContextSelectionConfig.create()
-                .numRows(3)
-                .strategy(RANDOM)
-                .strategyConfigs(
-                    StrategyConfigs.create().indexColumn("id").deterministic(true)))
+                .strategyConfig(SamplingRandomConfig.create().deterministic(true)))
         .rows(
             List.of(
                 Map.of(
@@ -224,8 +221,9 @@ var request =
                     "date", "2024-12-05",
                     "id", "689",
                     "salesgroup", "[PREDICT]")))
-        .modelConfig(Map.of());
-PredictResponse response = predictClient.predict(request);
+        .modelConfig(ModelRpt16.create());
+
+PredictResponse response = predictClient.predict("default", request);
 List<Map<String, Object>> predictions = response.getPredictions();
 ```
 
