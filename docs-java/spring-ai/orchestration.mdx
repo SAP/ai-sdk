@@ -250,9 +250,54 @@ Please find [an example in our Spring Boot application](https://github.com/SAP/a
 
 For detailed information on setting a response format, check the corresponding [Documentation for Orchestration](../orchestration/chat-completion.mdx#response-format).
 
-### Prompt Registry with input parameters and chat memory
+## Prompt Templates
 
-Please see this [documentation](../ai-core/prompt-registry.mdx#using-templates-in-springai).
+Pass SDK prompt templates through `OrchestrationChatOptions` to reuse message structures with input parameters, response formats, and templates from the Prompt Registry.
+
+A configured template provides the messages itself, so any text in the Spring AI `Prompt` is ignored — pass an empty `Prompt(List.of(), options)`.
+
+### Prompt Template with Input Parameters
+
+Build a local `PromptTemplate` with `{{ ?placeholder }}` parameters and an optional JSON schema response format, then attach it via `promptTemplate(...)`:
+
+```java
+ChatModel client = new OrchestrationChatModel();
+OrchestrationModuleConfig config = new OrchestrationModuleConfig(GPT_4O_MINI);
+
+// Derive a JSON response schema from a Java record (see the Response Format section for Translation)
+var schema = ResponseJsonSchema.fromType(Translation.class);
+
+var sdkTemplate =
+    PromptTemplate.create(Message.user("What is '{{ ?word }}' in {{ ?language }}?"))
+        .withInputParameters(Map.of("word", "apple", "language", "German"))
+        .withJsonSchemaResponse(schema);
+
+var options = new OrchestrationChatOptions(config).mutate().promptTemplate(sdkTemplate).build();
+ChatResponse response = client.call(new Prompt(List.of(), options));
+```
+
+### Prompt Template from Prompt Registry
+
+Reference a template stored in the [Prompt Registry](../ai-core/prompt-registry.mdx) by scenario, name, and version, providing only the input parameters:
+
+```java
+ChatModel client = new OrchestrationChatModel();
+OrchestrationModuleConfig config = new OrchestrationModuleConfig(GPT_4O_MINI);
+
+var ref =
+    PromptTemplate.reference()
+        .byScenario("test")
+        .name("test")
+        .version("0.0.1")
+        .andInputParameters(Map.of("language", "Italian"));
+
+var options = new OrchestrationChatOptions(config).mutate().promptTemplate(ref).build();
+ChatResponse response = client.call(new Prompt(List.of(), options));
+```
+
+Please find [an example in our Spring Boot application](https://github.com/SAP/ai-sdk-java/tree/main/sample-code/spring-app/src/main/java/com/sap/ai/sdk/app/services/SpringAiOrchestrationService.java).
+
+For more details on prompt templates and the registry, see the [Prompt Registry documentation](../ai-core/prompt-registry.mdx#using-templates-in-springai).
 
 ## Embeddings
 
