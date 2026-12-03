@@ -28,6 +28,7 @@
 - [AI Core Deployment](/docs/java/ai-core/ai-core-deployment.md): How to create and manage deployments in SAP AI Core
 - [Batch](/docs/java/ai-core/batch.md): How to manage LLM batch jobs using the SAP AI SDK for Java.
 - [Document Grounding](/docs/java/ai-core/document-grounding.md): How to manage data in SAP Document Grounding using the SAP AI SDK for Java.
+- [Model Discovery](/docs/java/ai-core/model-discovery.md): How to use the SAP AI SDK for Java to discover available models in SAP AI Core Gen AI Hub.
 - [Prompt Registry](/docs/java/ai-core/prompt-registry.md): How to manage the life cycle of your prompts in Prompt Registry using the SAP AI SDK for Java.
 - [Connecting to AI Core](/docs/java/connecting-to-ai-core.md): How to connect to AI Core in BTP using a wide variety of credentials.
 - [Chat Completion](/docs/java/foundation-models/openai/chat-completion.md): How to use the SAP AI SDK for Java to perform chat completion tasks using OpenAI models deployed on SAP AI Core.
