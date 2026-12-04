@@ -42,11 +42,11 @@ const models = await listModels();
 
 Each `AiModelBaseData` entry contains:
 
-| Field          | Description                                                          |
-| -------------- | -------------------------------------------------------------------- |
+| Field          | Description                                                             |
+| -------------- | ----------------------------------------------------------------------- |
 | `model`        | Model name (e.g. `'gpt-6-luna'`) — use this in foundation model clients |
-| `executableId` | Executable identifier (e.g. `'azure-openai'`)                        |
-| `versions`     | Array of `AiModelVersion` objects with detailed per-version metadata |
+| `executableId` | Executable identifier (e.g. `'azure-openai'`)                           |
+| `versions`     | Array of `AiModelVersion` objects with detailed per-version metadata    |
 
 For the full list of fields, see the [`AiModelBaseData`](pathname:///api/v2/types/ai-api_src.AiModelBaseData.html) API reference.
 
@@ -78,7 +78,10 @@ Use `filterFoundationModelsNonDeprecated()` to remove deprecated versions from t
 Models that have **no remaining active versions** are excluded entirely:
 
 ```ts twoslash
-import { listModels, filterFoundationModelsNonDeprecated } from '@sap-ai-sdk/ai-api';
+import {
+  listModels,
+  filterFoundationModelsNonDeprecated
+} from '@sap-ai-sdk/ai-api';
 
 const models = await listModels();
 const activeModels = filterFoundationModelsNonDeprecated(models);
@@ -89,7 +92,10 @@ const activeModels = filterFoundationModelsNonDeprecated(models);
 Use `getFoundationModelLatestVersions()` to get a list pairing each model name with its latest version(s):
 
 ```ts twoslash
-import { listModels, getFoundationModelLatestVersions } from '@sap-ai-sdk/ai-api';
+import {
+  listModels,
+  getFoundationModelLatestVersions
+} from '@sap-ai-sdk/ai-api';
 
 const models = await listModels();
 const latestVersions = getFoundationModelLatestVersions(models);
