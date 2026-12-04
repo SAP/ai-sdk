@@ -1,5 +1,11 @@
 # Release Notes
 
+## 2.19.1 - December 04, 2026[​](#2191---december-04-2026 "Direct link to 2.19.1 - December 04, 2026")
+
+### Fixed Issues[​](#fixed-issues "Direct link to Fixed Issues")
+
+* \[core] Re-release with working CD pipeline.
+
 ## 2.19.0 - December 04, 2026[​](#2190---december-04-2026 "Direct link to 2.19.0 - December 04, 2026")
 
 ### Compatibility Notes[​](#compatibility-notes "Direct link to Compatibility Notes")
@@ -15,7 +21,7 @@
 * \[orchestration] Add `max_completion_tokens` to `LlmModelParams`. `max_tokens` is deprecated in favor of `max_completion_tokens`, matching the Orchestration Service guidance.
 * \[tabpfn] Add beta TabPFN package with a client for tabular prediction via in-context learning.
 
-### Fixed Issues[​](#fixed-issues "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-1 "Direct link to Fixed Issues")
 
 * \[orchestration] Log a debug message when messages are routed to `messages_history` due to a `TemplateRef`.
 
@@ -30,7 +36,7 @@
 * \[orchestration] Add `buildGraniteGuardian41Filter()` to build an IBM Granite Guardian 4.1 content filter. Like the deprecated Llama Guard filter, it is a SAP-hosted content filter for the orchestration service.
 * \[prompt-registry] prompt-registry: updated generated client to latest spec
 
-### Fixed Issues[​](#fixed-issues-1 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-2 "Direct link to Fixed Issues")
 
 * \[ai-api] Exclude destinations from deployment resolution errors to avoid exposing credentials.
 
@@ -53,7 +59,7 @@
 * \[prompt-registry] Update generated client to latest spec. Add `deleteOrchestrationConfigsByScenario`, `deleteOrchestrationConfigHistory`, `deletePromptTemplatesByScenario`, and `deletePromptTemplateHistory` API functions.
 * \[tabular-orchestration] Add experimental Tabular AI Orchestration package with `TabularOrchestrationClient` for predictions with Tabular Foundation Models.
 
-### Fixed Issues[​](#fixed-issues-2 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-3 "Direct link to Fixed Issues")
 
 * \[langchain] Additional `additional_kwargs` properties (including `tool_calls`, `intermediate_results`, and `reasoning_content`) are now correctly placed on the `AIMessage` instead of the generation object.
 * \[langchain] Avoid retrying irrecoverable orchestration request and unsupported-model errors.
@@ -86,7 +92,7 @@
 * \[rpt] Expand `ColumnType` from 3 to 16 values (`integer`, `int16`, `int32`, `int64`, `uint8`, `decimal`, `double`, `boolean`, `largestring`, `uuid`, `time`, `datetime`, `timestamp`). Map the new numeric variants to `number`; all other new variants (including `datetime` and `timestamp`, which are full ISO strings) map to `string`. ([ba5b1b4](https://github.com/SAP/ai-sdk-js/commit/ba5b1b49e24f7a13256a92faf3d29904ec327472))
 * \[rpt] Add `context_mode` to `PredictionConfig` and `PredictResponseMetadata` (from RPT spec v1.6.0). ([21556db](https://github.com/SAP/ai-sdk-js/commit/21556dbd11c84f37d7bcc706564c48ac82ad664d))
 
-### Fixed Issues[​](#fixed-issues-3 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-4 "Direct link to Fixed Issues")
 
 * \[core] Set the default http agent socket timeout for AI Core requests to 1201 seconds (1201000 ms). This overrides the Cloud SDK default of 5 seconds, which is too short for chat and streaming completions. The value covers the orchestration server-side maximum of 1200 seconds plus 1 second of leeway. Keep-alive is now disabled on these requests. This avoids reusing stale sockets that a load balancer may have closed during the longer timeout. Both settings apply only to the service-binding destination. You can still override them with a custom destination's `agentOptions` or `CustomRequestConfig.httpsAgent`. ([3483acb](https://github.com/SAP/ai-sdk-js/commit/3483acb2bda79ebe6a777497eb7ad74776dd982c))
 * \[langchain] Normalize invalid tool message content to empty string to prevent AI Core 400 errors when MCP tools return empty results. ([4cda527](https://github.com/SAP/ai-sdk-js/commit/4cda527415974b9d70b5a902110f2ab597149927))
@@ -117,7 +123,7 @@
 * \[orchestration] Added `overrideConfig` field to `OrchestrationConfigRef` to pass a `PartialOrchestrationConfig` that overrides parts of the stored orchestration configuration at request time. Streaming via `.stream()` now automatically sets `stream.enabled = true` in the partial configuration override, so clients using a stored orchestration configuration reference no longer require streaming to be pre-configured in the stored configuration. ([b986b70](https://github.com/SAP/ai-sdk-js/commit/b986b708075101fb721e53c5cbe31fa7915ae69b))
 * \[prompt-registry] prompt-registry: Update generated client to latest specification. ([a268597](https://github.com/SAP/ai-sdk-js/commit/a26859733486d5c3282322794cdd20e2cd6fd9c9))
 
-### Fixed Issues[​](#fixed-issues-4 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-5 "Direct link to Fixed Issues")
 
 * \[langchain] Skip tool and assistant messages when applying `cache_control`, using the last applicable message (system, user, or developer) instead. Some models do not support `cache_control` on `tool` messages. ([4003a12](https://github.com/SAP/ai-sdk-js/commit/4003a1212bae77921ffe9450c3c886a7d17db77b))
 * \[openai] Fix OpenAI client types to allow passing objects with model deployment details (model name + model version, deployment ID and/or resource group) instead of just model names. ([016edcd](https://github.com/SAP/ai-sdk-js/commit/016edcd2f50b32ab2c7a7c24f8ea92b82d90534c))
@@ -151,7 +157,7 @@
 * \[llm-batch] Add new experimental `@sap-ai-sdk/llm-batch` package for asynchronous batch processing of LLM requests via SAP AI Core LLM Batch Service. ([0b41bea](https://github.com/SAP/ai-sdk-js/commit/0b41bea8cb572fdb8d1ea849bd31f87aef3341ea))
 * \[openai] Add new experimental `@sap-ai-sdk/openai` package with a SAP AI Core-aware OpenAI client. The client wraps the OpenAI SDK and handles authentication and deployment resolution against SAP AI Core. ([0f10482](https://github.com/SAP/ai-sdk-js/commit/0f104825fb37f3518acb8cf4389b69e48e973182))
 
-### Fixed Issues[​](#fixed-issues-5 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-6 "Direct link to Fixed Issues")
 
 * \[core] Improve error message when server sends a non-JSON response during streaming. ([2faf4a8](https://github.com/SAP/ai-sdk-js/commit/2faf4a8e0211f5d356e5aa0164c739c7160a212f))
 * \[langchain] Fixed duplicate tools accumulating in LangChain orchestration client in some configurations on repeated invocations. ([311dc08](https://github.com/SAP/ai-sdk-js/commit/311dc08e45ee7f7f897a9dc227fb22d078e28356))
@@ -167,7 +173,7 @@
 * \[langchain] Support orchestration prompt module fallbacks. (dc2f5b1)
 * \[orchestration] Update orchestration specification to v0.131.3 (f72bb58)
 
-### Fixed Issues[​](#fixed-issues-6 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-7 "Direct link to Fixed Issues")
 
 * \[orchestration] Route messages to `messages_history` when using an orchestration config reference or prompt template reference. (cbcefb9)
 * \[orchestration] Disallow providing both orchestration config reference and config object at the same time. (7db7237)
@@ -257,7 +263,7 @@
 
 * \[rpt] Release Beta version of a client for the SAP-RPT-1 model. (790ad05)
 
-### Fixed Issues[​](#fixed-issues-7 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-8 "Direct link to Fixed Issues")
 
 * \[orchestration] Export `isConfigReference()` method as a value instead of type-only export. This function can now be imported and used at runtime to check if a configuration is an orchestration configuration reference type. (f3b6dc5)
 
@@ -273,7 +279,7 @@
 * \[langchain] Support auto-streaming via the langchain option `streaming`. When enabled (e.g., transparently by LangGraph), responses are automatically streamed in `invoke()` calls. (b91e0a7)
 * \[orchestration] Add support for orchestration configuration references in the orchestration client. (2f19a40)
 
-### Fixed Issues[​](#fixed-issues-8 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-9 "Direct link to Fixed Issues")
 
 * \[langchain] Pin `@langchain/core` to v1.1.8 to avoid a regression. (9ff7cec)
 
@@ -339,7 +345,7 @@
 * \[core, orchestration] Introduce orchestration embedding client for consuming embedding feature of the orchestration service. (347eac1)
 * \[document-grounding] Update document-grounding specification (e2c34f3)
 
-### Fixed Issues[​](#fixed-issues-9 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-10 "Direct link to Fixed Issues")
 
 * \[core] Replace active logging during streaming with error throwing to avoid logging the response payload. (5225275)
 
@@ -349,7 +355,7 @@
 
 ## 2.1.0 - October 17, 2025[​](#210---october-17-2025 "Direct link to 2.1.0 - October 17, 2025")
 
-### Fixed Issues[​](#fixed-issues-10 "Direct link to Fixed Issues")
+### Fixed Issues[​](#fixed-issues-11 "Direct link to Fixed Issues")
 
 * \[orchestration] Fix JSDoc example of `buildAzureContentSafetyFilter()` function. (0cf7d80)
 
