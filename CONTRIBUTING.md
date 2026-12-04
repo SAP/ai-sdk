@@ -9,23 +9,14 @@
 
 ## Hosting the Documentation Locally
 
-- Run `npm install`
-- Run `npm start`
+- Run `pnpm install`
+- Run `pnpm start`
 - The SAP Cloud SDK for AI documentation portal should open in a new browser window
 
 ### How To Document
 
 The markdown files for the documentation are in the `docs` directory.
 Add or change an article and create a pull request.
-
-### Docker Alternative
-
-- Consider the following commands (1) to install node dependencies and (2) to serve the continuously generated site:
-
-  ```bash
-  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" node:alpine3.10 -c "npm ci"
-  docker run -it --rm -v "${pwd}:/doc" -w "/doc" --entrypoint "/bin/sh" -p 3000:3000 node:alpine3.10 -c "npm run start -- --port 3000 --host 0.0.0.0"
-  ```
 
 <!-- vale off -->
 ## Dos and Don'ts
@@ -70,19 +61,19 @@ Once installed, add the following lines to your configuration.
 }
 ```
 
-### ESLint and Prettier
+### Oxlint and Prettier
 
-Please use [ESLint](https://eslint.org) and [Prettier](https://prettier.io/) to keep the markdown files and code examples consistently formatted.
+Please use [Oxlint](https://oxc.rs/docs/guide/usage/linter/) and [Prettier](https://prettier.io/) to keep the markdown files and code examples consistently formatted.
 
 ```bash
-# Install dependencies including ESLint and Prettier
-npm install
+# Install dependencies including Oxlint and Prettier
+pnpm install
 
-# Run ESLint and Prettier
-npm run lint
+# Run Oxlint and Prettier
+pnpm lint
 
-# Fix ESLint and Prettier issues automatically
-npm run lint:fix
+# Fix Oxlint and Prettier issues automatically
+pnpm lint:fix
 ```
 
 ### External Grammar Checker

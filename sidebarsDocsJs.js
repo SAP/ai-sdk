@@ -21,8 +21,7 @@ export default {
           label: 'OpenAI',
           items: [
             'foundation-models/openai/chat-completion',
-            'foundation-models/openai/embedding',
-            'foundation-models/openai/batch'
+            'foundation-models/openai/embedding'
           ]
         }
       ]
@@ -52,7 +51,8 @@ export default {
         'ai-core/ai-api',
         'ai-core/model-discovery',
         'ai-core/document-grounding',
-        'ai-core/prompt-registry'
+        'ai-core/prompt-registry',
+        'ai-core/batch'
       ]
     },
     {
@@ -60,6 +60,7 @@ export default {
       label: 'Tabular AI',
       items: [
         'tabular-ai/rpt',
+        'tabular-ai/tabpfn',
         'tabular-ai/context-registry',
         'tabular-ai/tabular-orchestration'
       ]
