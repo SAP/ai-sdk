@@ -64,7 +64,7 @@
     "@typescript/native": "npm:typescript@7.0.2",
     "assert": "2.1.0",
     "langchain": "1.6.8",
-    "openai": "7.65.0",
+    "openai": "7.66.0",
     "oxlint": "1.96.0",
     "prettier": "3.10.1",
     "prettier-plugin-java": "2.12.0",
