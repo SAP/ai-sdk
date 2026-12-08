@@ -13,7 +13,7 @@ keywords:
   - ai core
 ---
 
-The SAP Cloud SDK for AI uses the [Destination concept of the SAP Cloud SDK](https://sap.github.io/cloud-sdk/docs/js/features/connectivity/destinations) to connect to AI Core.
+The SAP Cloud SDK for AI uses the destination concept from [`@sap-cloud-sdk/connectivity`](https://www.npmjs.com/package/@sap-cloud-sdk/connectivity) to connect to AI Core.
 This allows for a seamless integration in SAP BTP and offers a wide variety of managing the credentials for the connection.
 
 Prerequisite for using the SAP Cloud SDK for AI is to have an [instance of the AI Core service](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/create-service-instance) created.
@@ -118,15 +118,13 @@ If you are using CAP, you can again use Hybrid Testing to bind the destination s
 
 Ensure you have created an instance of the SAP BTP Destination Service and bound it to your application.
 
-By default, the fetched destination is cached.
-Check the [Cache Expiration](https://sap.github.io/cloud-sdk/docs/js/features/connectivity/destination-cache#cache-expiration) section of the SAP Cloud SDK documentation for more details.
+By default, the fetched destination is cached for 5 minutes.
 
 This destination can be used later when initializing a client or calling the `execute()` method.
 
 ### Creating a Custom Destination
 
-You can register a destination for AI Core programmatically with `registerDestination`.
-For more details, refer to the [Register Destination](https://sap.github.io/cloud-sdk/docs/js/features/connectivity/destinations#register-destination) section of the SAP Cloud SDK documentation.
+You can register a destination for AI Core programmatically with `registerDestination` from [`@sap-cloud-sdk/connectivity`](https://www.npmjs.com/package/@sap-cloud-sdk/connectivity).
 
 Set `agentOptions` on the destination to control the http socket timeout and keep-alive behavior:
 

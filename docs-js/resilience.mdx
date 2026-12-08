@@ -1,0 +1,98 @@
+---
+id: resilience
+title: Resilience
+hide_title: false
+hide_table_of_contents: false
+description: Add resilience to SAP Cloud SDK for AI requests using circuit breakers, timeouts, and retries.
+keywords:
+  - sap
+  - cloud
+  - sdk
+  - ai
+  - resilience
+  - circuit breaker
+  - timeout
+  - retry
+---
+
+The SAP Cloud SDK for AI supports resilience patterns via the `resilience()` middleware from [`@sap-cloud-sdk/resilience`](https://www.npmjs.com/package/@sap-cloud-sdk/resilience).
+Pass it through the `middleware` option available on all client `.execute()` and `.run()` calls.
+
+By default, `resilience()` enables:
+
+- A **circuit breaker** that opens after repeated failures and prevents further requests until the service recovers.
+- A **10-second timeout** per request.
+
+## Basic Usage
+
+```ts
+import { resilience } from '@sap-cloud-sdk/resilience';
+```
+
+Pass `resilience()` directly to the `middleware` option:
+
+```ts
+import { resilience } from '@sap-cloud-sdk/resilience';
+import { AzureOpenAiChatClient } from '@sap-ai-sdk/foundation-models';
+
+const client = new AzureOpenAiChatClient('gpt-4o');
+
+const response = await client.run(
+  { messages: [{ role: 'user', content: 'Hello!' }] },
+  { middleware: resilience() }
+);
+```
+
+:::tip
+`resilience()` returns an array of middleware.
+You can combine it with your own middleware: `[...resilience(), myMiddleware]`.
+:::
+
+## Configuration Options
+
+Customize timeout, circuit breaker, and retry behavior:
+
+<!-- vale off -->
+
+```ts
+import { resilience } from '@sap-cloud-sdk/resilience';
+
+const response = await client.run(request, {
+  middleware: resilience({
+    timeout: 5000,        // milliseconds; true for default 10s, false to disable
+    circuitBreaker: true, // true by default; false to disable
+    retry: 3              // false by default; true for 3 retries, or pass a number
+  })
+});
+```
+
+<!-- vale on -->
+
+## Usage with Other Clients
+
+The same `middleware` option is available on all SDK clients.
+
+**AI API (`@sap-ai-sdk/ai-api`):**
+
+```ts
+import { DeploymentApi } from '@sap-ai-sdk/ai-api';
+import { resilience } from '@sap-cloud-sdk/resilience';
+
+const deployments = await DeploymentApi.deploymentQuery(
+  {},
+  { 'AI-Resource-Group': 'default' }
+).execute({ destinationName: 'my-aicore' }, { middleware: resilience() });
+```
+
+**Orchestration (`@sap-ai-sdk/orchestration`):**
+
+```ts
+import { OrchestrationClient } from '@sap-ai-sdk/orchestration';
+import { resilience } from '@sap-cloud-sdk/resilience';
+
+const client = new OrchestrationClient({ /* config */ });
+
+const response = await client.chatCompletion(request, {
+  middleware: resilience()
+});
+```
