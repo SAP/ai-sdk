@@ -213,18 +213,32 @@ For more information about configuring a destination, refer to the [Using a Dest
 
 ### Resolve a Deployment URL[​](#resolve-a-deployment-url "Direct link to Resolve a Deployment URL")
 
-Use `resolveDeploymentUrl()` method to get deployment URL that matches the given criteria.
+Use the `getFoundationModelDeploymentUrl()` function to get the deployment URL of a foundation model. For orchestration, use the `getOrchestrationDeploymentUrl()` function.
 
 ```
-import { resolveDeploymentUrl } from '@sap-ai-sdk/ai-api';
+import {
+
+  getFoundationModelDeploymentUrl,
+
+  getOrchestrationDeploymentUrl
+
+} from '@sap-ai-sdk/ai-api';
 
 
 
-const deploymentUrl = await resolveDeploymentUrl({
+const foundationModelUrl = await getFoundationModelDeploymentUrl(
 
-  scenarioId: 'foundation-models',
+  'gpt-5',
 
-  model: { name: 'gpt-5' }
+  'azure-openai'
+
+);
+
+
+
+const orchestrationUrl = await getOrchestrationDeploymentUrl({
+
+  resourceGroup: 'default'
 
 });
 ```
