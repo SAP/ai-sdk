@@ -59,9 +59,9 @@ import { resilience } from '@sap-cloud-sdk/resilience';
 
 const response = await client.run(request, {
   middleware: resilience({
-    timeout: 5000,        // milliseconds; true for default 10s, false to disable
+    timeout: 5000, // milliseconds; true for default 10s, false to disable
     circuitBreaker: true, // true by default; false to disable
-    retry: 3              // false by default; true for 3 retries, or pass a number
+    retry: 3 // false by default; true for 3 retries, or pass a number
   })
 });
 ```
@@ -90,7 +90,7 @@ const deployments = await DeploymentApi.deploymentQuery(
 import { OrchestrationClient } from '@sap-ai-sdk/orchestration';
 import { resilience } from '@sap-cloud-sdk/resilience';
 
-const client = new OrchestrationClient({ /* config */ });
+const client = new OrchestrationClient({/* config */});
 
 const response = await client.chatCompletion(request, {
   middleware: resilience()
