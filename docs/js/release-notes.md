@@ -19,7 +19,6 @@
 * \[context-registry] context-registry: updated generated client to latest spec.
 * \[core] Add `waitUntilDone` and `poll` async polling helpers for long-running `202` calls, with automatic `Location` polling when `statusRequest` is omitted.
 * \[orchestration] Add `max_completion_tokens` to `LlmModelParams`. `max_tokens` is deprecated in favor of `max_completion_tokens`, matching the Orchestration Service guidance.
-* \[tabpfn] Add beta TabPFN package with a client for tabular prediction via in-context learning.
 
 ### Fixed Issues[​](#fixed-issues-1 "Direct link to Fixed Issues")
 
@@ -35,6 +34,7 @@
 
 * \[orchestration] Add `buildGraniteGuardian41Filter()` to build an IBM Granite Guardian 4.1 content filter. Like the deprecated Llama Guard filter, it is a SAP-hosted content filter for the orchestration service.
 * \[prompt-registry] prompt-registry: updated generated client to latest spec
+* \[tabpfn] Add beta TabPFN package with a client for tabular prediction via in-context learning.
 
 ### Fixed Issues[​](#fixed-issues-2 "Direct link to Fixed Issues")
 
