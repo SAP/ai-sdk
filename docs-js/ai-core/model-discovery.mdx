@@ -32,7 +32,7 @@ Refer to prerequisites outlined [here](../overview.mdx#prerequisites).
 
 Use `listModels()` to retrieve all models from the `foundation-models` scenario, which is the global scenario that exposes every LLM available on Gen AI Hub:
 
-```ts
+```ts twoslash
 import { listModels } from '@sap-ai-sdk/ai-api';
 
 const models = await listModels();
@@ -63,9 +63,9 @@ For the full list of fields, see the [`AiModelVersion`](pathname:///api/v2/types
 
 ### Custom Scenario or Resource Group
 
-```ts
+```ts twoslash
 import { listModels } from '@sap-ai-sdk/ai-api';
-
+// ---cut---
 const models = await listModels({
   scenarioId: 'foundation-models', // default; change for custom scenarios
   resourceGroup: 'my-resource-group' // default: 'default'
@@ -77,7 +77,7 @@ const models = await listModels({
 Use `filterFoundationModelsNonDeprecated()` to remove deprecated versions from the result set.
 Models that have **no remaining active versions** are excluded entirely:
 
-```ts
+```ts twoslash
 import {
   listModels,
   filterFoundationModelsNonDeprecated
@@ -91,7 +91,7 @@ const activeModels = filterFoundationModelsNonDeprecated(models);
 
 Use `getFoundationModelLatestVersions()` to get a list pairing each model name with its latest version(s):
 
-```ts
+```ts twoslash
 import {
   listModels,
   getFoundationModelLatestVersions
@@ -107,7 +107,7 @@ const latestVersions = getFoundationModelLatestVersions(models);
 Use `getFoundationModelDeploymentId()` to programmatically resolve the deployment ID for a model.
 The result is cached for five minutes.
 
-```ts
+```ts twoslash
 import { getFoundationModelDeploymentId } from '@sap-ai-sdk/ai-api';
 
 const deploymentId = await getFoundationModelDeploymentId(
@@ -118,9 +118,9 @@ const deploymentId = await getFoundationModelDeploymentId(
 
 Alternatively, pass a model config object or a direct deployment ID:
 
-```ts
+```ts twoslash
 import { getFoundationModelDeploymentId } from '@sap-ai-sdk/ai-api';
-
+// ---cut---
 // With explicit version
 const deploymentId = await getFoundationModelDeploymentId(
   { modelName: 'gpt-6-luna', modelVersion: '2024-11-20' },
