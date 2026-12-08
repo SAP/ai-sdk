@@ -1,0 +1,137 @@
+---
+id: messages
+title: Messages
+hide_title: false
+hide_table_of_contents: false
+description: How to use the SAP AI SDK for Java to integrate with Anthropic messages API.
+keywords:
+  - sap
+  - cloud
+  - sdk
+  - ai
+---
+
+## Introduction
+
+This guide demonstrates how to use the SAP AI SDK for Java to interact with the Anthropic Messages API deployed on SAP AI Core.
+
+The Anthropic foundation model client gives direct access to the [official Anthropic Java SDK](https://github.com/anthropics/anthropic-sdk-java)
+API surface — `MessageCreateParams`, multi-turn conversations, vision, tool use,
+and streaming — while routing all HTTP traffic through SAP Cloud SDK's Apache HttpClient for automatic OAuth token
+refresh and destination management.
+
+## Prerequisites
+
+Before using the Anthropic module, ensure that you have met all the general requirements outlined in the [overview](../../overview.mdx#general-requirements).
+Additionally, include the necessary Maven dependency in your project.
+
+### Maven Dependencies
+
+```xml
+<dependencies>
+    <dependency>
+        <groupId>com.sap.ai.sdk.foundationmodels</groupId>
+        <artifactId>anthropic</artifactId>
+        <version>${ai-sdk.version}</version>
+    </dependency>
+</dependencies>
+```
+
+See [an example pom in our Spring Boot application](https://github.com/SAP/ai-sdk-java/tree/main/sample-code/spring-app/pom.xml).
+
+## Usage
+
+In addition to the prerequisites above, we assume you have already set up the following to carry out the examples in this guide:
+
+<!-- prettier-ignore-start-->
+
+- **A Deployed Anthropic Model in SAP AI Core**
+
+  - Refer to [How to deploy a model to AI Core](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/create-deployment-for-generative-ai-model-in-sap-ai-core) for setup instructions.
+  - In case the model is deployed in a custom resource group, refer to [this section](#using-a-custom-resource-group).
+
+<!-- prettier-ignore-end-->
+
+## Simple Message
+
+```java
+import static com.sap.ai.sdk.foundationmodels.anthropic.AnthropicModel.CLAUDE_45_SONNET;
+
+var message = AiCoreAnthropicClient.forModel(CLAUDE_45_SONNET)
+    .messages()
+    .create(
+        MessageCreateParams.builder()
+            .model(CLAUDE_45_SONNET.name())
+            .maxTokens(1024)
+            .addUserMessage("What is the capital of France?")
+            .build());
+
+String text = message.content().stream()
+    .filter(ContentBlock::isText)
+    .map(b -> b.asText().text())
+    .collect(Collectors.joining());
+```
+
+## Streaming
+
+Use `createStreaming` to receive the response incrementally as server-sent events.
+The returned `StreamResponse` is `AutoCloseable` — always close it in a try-with-resources block to release the underlying HTTP connection.
+
+```java
+import static com.sap.ai.sdk.foundationmodels.anthropic.AnthropicModel.CLAUDE_45_SONNET;
+
+try (var stream = AiCoreAnthropicClient.forModel(CLAUDE_45_SONNET)
+        .messages()
+        .createStreaming(
+            MessageCreateParams.builder()
+                .model(CLAUDE_45_SONNET.name())
+                .maxTokens(2000)
+                .addUserMessage("Can you give me the first 100 numbers of the Fibonacci sequence?")
+                .build())) {
+
+    stream.stream()
+        .filter(RawMessageStreamEvent::isContentBlockDelta)
+        .map(e -> e.asContentBlockDelta().delta().asText().text())
+        .forEach(System.out::print);
+}
+```
+
+## Using a Custom Resource Group
+
+```java
+var client = AiCoreAnthropicClient.forModel(CLAUDE_45_SONNET, "my-resource-group");
+```
+
+## Available Models
+
+The `AnthropicModel` class contains constants for all models available on SAP AI Core:
+
+| Constant | Model name |
+|---|---|
+| `CLAUDE_3_HAIKU` | `anthropic--claude-3-haiku` |
+| `CLAUDE_4_SONNET` | `anthropic--claude-4-sonnet` |
+| `CLAUDE_45_HAIKU` | `anthropic--claude-4.5-haiku` |
+| `CLAUDE_45_SONNET` | `anthropic--claude-4.5-sonnet` |
+| `CLAUDE_45_OPUS` | `anthropic--claude-4.5-opus` |
+| `CLAUDE_46_SONNET` | `anthropic--claude-4.6-sonnet` |
+| `CLAUDE_46_OPUS` | `anthropic--claude-4.6-opus` |
+| `CLAUDE_47_OPUS` | `anthropic--claude-4.7-opus` |
+| `CLAUDE_48_OPUS` | `anthropic--claude-4.8-opus` |
+| `CLAUDE_55_SONNET` | `anthropic--claude-5.5-sonnet` |
+| `CLAUDE_55_HAIKU` | `anthropic--claude-5.5-haiku` |
+| `CLAUDE_55_OPUS` | `anthropic--claude-5.5-opus` |
+
+You can also target a specific deployment version:
+
+```java
+var model = AnthropicModel.CLAUDE_45_SONNET.withVersion("20250514");
+```
+
+## Advanced Usage
+
+`AiCoreAnthropicClient.forModel(...).messages()` returns a `MessageService` backed by the official Anthropic Java SDK.
+All features of the Anthropic Messages API are available — multi-turn conversations, system prompts, vision, tool use, and more.
+
+Refer to the [Anthropic Java SDK documentation](https://github.com/anthropics/anthropic-sdk-java) and the [Anthropic Messages API reference](https://docs.anthropic.com/en/api/messages) for the full range of options supported by `MessageCreateParams`.
+
+For sample code, see the [Spring Boot sample application](https://github.com/SAP/ai-sdk-java/tree/main/sample-code/spring-app/src/main/java/com/sap/ai/sdk/app/services/AnthropicService.java).
