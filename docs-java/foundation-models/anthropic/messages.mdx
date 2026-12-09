@@ -39,6 +39,58 @@ Additionally, include the necessary Maven dependency in your project.
 
 See [an example pom in our Spring Boot application](https://github.com/SAP/ai-sdk-java/tree/main/sample-code/spring-app/pom.xml).
 
+<!-- prettier-ignore-start-->
+
+- **A Deployed RPT Model in SAP AI Core**
+
+  - Refer
+    to [How to deploy a model to AI Core](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/create-deployment-for-generative-ai-model-in-sap-ai-core)
+    for setup instructions.
+  - <details>
+    <summary>Example deployed model from the AI Core <code>/deployments</code> endpoint</summary>
+
+    ```json
+    {
+      "id": "c4dfbfd3bet3d4f1",
+      "createdAt": "2026-01-14T06:29:33Z",
+      "modifiedAt": "2026-01-14T06:29:33Z",
+      "status": "RUNNING",
+      "details": {
+        "scaling": {
+          "backendDetails": {},
+          "backend_details": {}
+        },
+        "resources": {
+          "backendDetails": {
+            "model": {
+              "name": "anthropic--claude-5.5-opus",
+              "version": "latest"
+            }
+          },
+          "backend_details": {
+            "model": {
+              "name": "anthropic--claude-5.5-opus",
+              "version": "latest"
+            }
+          }
+        }
+      },
+      "scenarioId": "foundation-models",
+      "configurationId": "54fe1b6a-2d4b-4e2f-9f4b-5c8e9f1a2b3c",
+      "latestRunningConfigurationId": "54fe1b6a-2d4b-4e2f-9f4b-5c8e9f1a2b3c",
+      "lastOperation": "CREATE",
+      "targetStatus": "RUNNING",
+      "submissionTime": "2026-01-14T06:30:08Z",
+      "startTime": "2026-01-14T06:31:44Z",
+      "configurationName": "anthropic--claude-5.5-opus",
+      "deploymentUrl": "https://exampledomain.com/v2/inference/deployments/c4dfbfd3bet3d4f1"
+    }
+    ```
+    </details>
+
+<!-- prettier-ignore-end-->
+
+
 ## Usage
 
 In addition to the prerequisites above, we assume you have already set up the following to carry out the examples in this guide:
@@ -72,6 +124,10 @@ String text = message.content().stream()
     .collect(Collectors.joining());
 ```
 
+Note: even though `.model(...)` duplicates the one defined for deployment and is discarder on the
+http transport level, it is required by original Anthropic `MessageCreateParams.builder`. This is
+informed choice and tradeoff to support original Anthropic SDK "as is"
+
 ## Streaming
 
 Use `createStreaming` to receive the response incrementally as server-sent events.
@@ -96,35 +152,15 @@ try (var stream = AiCoreAnthropicClient.forModel(CLAUDE_45_SONNET)
 }
 ```
 
+
+Note: even though `.model(...)` duplicates the one defined for deployment and is discarder on the
+http transport level, it is required by original Anthropic `MessageCreateParams.builder`. This is
+informed choice and tradeoff to support original Anthropic SDK "as is"
+
 ## Using a Custom Resource Group
 
 ```java
 var client = AiCoreAnthropicClient.forModel(CLAUDE_45_SONNET, "my-resource-group");
-```
-
-## Available Models
-
-The `AnthropicModel` class contains constants for all models available on SAP AI Core:
-
-| Constant | Model name |
-|---|---|
-| `CLAUDE_3_HAIKU` | `anthropic--claude-3-haiku` |
-| `CLAUDE_4_SONNET` | `anthropic--claude-4-sonnet` |
-| `CLAUDE_45_HAIKU` | `anthropic--claude-4.5-haiku` |
-| `CLAUDE_45_SONNET` | `anthropic--claude-4.5-sonnet` |
-| `CLAUDE_45_OPUS` | `anthropic--claude-4.5-opus` |
-| `CLAUDE_46_SONNET` | `anthropic--claude-4.6-sonnet` |
-| `CLAUDE_46_OPUS` | `anthropic--claude-4.6-opus` |
-| `CLAUDE_47_OPUS` | `anthropic--claude-4.7-opus` |
-| `CLAUDE_48_OPUS` | `anthropic--claude-4.8-opus` |
-| `CLAUDE_55_SONNET` | `anthropic--claude-5.5-sonnet` |
-| `CLAUDE_55_HAIKU` | `anthropic--claude-5.5-haiku` |
-| `CLAUDE_55_OPUS` | `anthropic--claude-5.5-opus` |
-
-You can also target a specific deployment version:
-
-```java
-var model = AnthropicModel.CLAUDE_45_SONNET.withVersion("20250514");
 ```
 
 ## Advanced Usage
