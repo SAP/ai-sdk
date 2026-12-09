@@ -200,7 +200,10 @@ var request =
         .scenarioConfigName(scenarioConfigName)
         .contextSelectionConfig(
             ContextSelectionConfig.create()
-                .strategyConfig(SamplingRandomConfig.create().deterministic(true)))
+                .strategyConfig(SamplingRandomConfig.create().deterministic(true))
+                .strategy(ContextSelectionStrategyEnum.RANDOM)
+                .indexColumn("product")
+                .numRows(3))
         .rows(
             List.of(
                 Map.of(
@@ -221,9 +224,29 @@ var request =
                     "date", "2024-12-05",
                     "id", "689",
                     "salesgroup", "[PREDICT]")))
+        .contextRows(
+            List.of(
+                Map.of(
+                    "product", "Desktop Computer",
+                    "price", 921.5,
+                    "date", "2024-12-02",
+                    "id", "42",
+                    "salesgroup", "Electronics"),
+                Map.of(
+                    "product", "Macbook",
+                    "price", 1220.99,
+                    "date", "2026-01-31",
+                    "id", "99",
+                    "salesgroup", "Electronics"),
+                Map.of(
+                    "product", "Office Desk",
+                    "price", 750.5,
+                    "date", "2024-12-05",
+                    "id", "689",
+                    "salesgroup", "Furniture")))
         .modelConfig(ModelRpt16.create());
 
-PredictResponse response = predictClient.predict("default", request);
+ResponsePredictV1PredictEndpointsPredict response = predictClient.predict(request);
 List<Map<String, Object>> predictions = response.getPredictions();
 ```
 
