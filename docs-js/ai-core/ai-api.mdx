@@ -186,15 +186,23 @@ For more information about configuring a destination, refer to the [Using a Dest
 
 ### Resolve a Deployment URL
 
-Use `getFoundationModelDeploymentUrl()` to get the deployment URL for a foundation model.
+Use the `getFoundationModelDeploymentUrl()` function to get the deployment URL of a foundation model.
+For orchestration, use the `getOrchestrationDeploymentUrl()` function.
 
-```ts
-import { getFoundationModelDeploymentUrl } from '@sap-ai-sdk/ai-api';
+```ts twoslash
+import {
+  getFoundationModelDeploymentUrl,
+  getOrchestrationDeploymentUrl
+} from '@sap-ai-sdk/ai-api';
 
-const deploymentUrl = await getFoundationModelDeploymentUrl(
+const foundationModelUrl = await getFoundationModelDeploymentUrl(
   'gpt-5',
   'azure-openai'
 );
+
+const orchestrationUrl = await getOrchestrationDeploymentUrl({
+  resourceGroup: 'default'
+});
 ```
 
 ## Resilience
