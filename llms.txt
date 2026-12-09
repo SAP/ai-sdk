@@ -67,6 +67,7 @@
 - [AI API](/docs/js/ai-core/ai-api.md): How to use SAP Cloud SDK for AI to interact with SAP AI Core.
 - [Batch API](/docs/js/ai-core/batch.md): How to use the SAP Cloud SDK for AI to process multiple LLM requests asynchronously using the Batch API with Azure OpenAI models through SAP AI Core.
 - [Document Grounding](/docs/js/ai-core/document-grounding.md): How to use SAP Cloud SDK for AI to interact with the document grounding service.
+- [Model Discovery](/docs/js/ai-core/model-discovery.md): How to discover available models on SAP Gen AI Hub, check their capabilities, and resolve deployment IDs.
 - [Prompt Registry](/docs/js/ai-core/prompt-registry.md): How to use SAP Cloud SDK for AI to interact with the prompt registry service.
 - [Connecting to AI Core](/docs/js/connecting-to-ai-core.md): How to connect to AI Core in BTP using a wide variety of credentials.
 - [Error Handling](/docs/js/error-handling.md): Error handling instructions for SAP Cloud SDK for AI
