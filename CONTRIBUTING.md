@@ -86,7 +86,7 @@ Please check your text manually with one of the mentioned tools before creating 
 
 ## Contributing as a Team Member
 
-1. Go to: https://opensource-portal.tools.sap.corp/
+1. Go to the internal Open-Source Portal. 
 2. Search for the `cloud-sdk-team` and ask colleagues to add you.
 
 Once you are part of the team, you can submit `pull requests` without forking the repository.
