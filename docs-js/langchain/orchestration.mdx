@@ -152,46 +152,8 @@ for await (const chunk of stream) {
 
 ### Inspecting Fallback Failures
 
-When fallback is triggered, the attempts that failed before one succeeded are exposed under `intermediate_failures` in the message's `additional_kwargs`.
-The key is present only when at least one configuration failed.
-
-```ts twoslash
-import { OrchestrationClient } from '@sap-ai-sdk/langchain';
-import type { LangChainOrchestrationModuleConfigList } from '@sap-ai-sdk/langchain';
-import type { OrchestrationError } from '@sap-ai-sdk/orchestration';
-declare const orchestrationConfigs: LangChainOrchestrationModuleConfigList;
-// ---cut---
-const response = await new OrchestrationClient(orchestrationConfigs).invoke([
-  { role: 'user', content: 'Tell me about SAP Cloud SDK.' }
-]);
-
-const failures = response.additional_kwargs.intermediate_failures as
-  OrchestrationError[] | undefined;
-console.log(failures?.map(f => `${f.location}: ${f.message}`).join('\n'));
-```
-
-When streaming, accumulate chunks with `concat()` to read the full `intermediate_failures` list after the stream completes.
-
-```ts twoslash
-import { OrchestrationClient } from '@sap-ai-sdk/langchain';
-import type { LangChainOrchestrationModuleConfigList } from '@sap-ai-sdk/langchain';
-import type { AIMessageChunk } from '@langchain/core/messages';
-import type { OrchestrationError } from '@sap-ai-sdk/orchestration';
-declare const orchestrationConfigs: LangChainOrchestrationModuleConfigList;
-// ---cut---
-const stream = await new OrchestrationClient(orchestrationConfigs).stream([
-  { role: 'user', content: 'Tell me about SAP Cloud SDK.' }
-]);
-
-let merged: AIMessageChunk | undefined;
-for await (const chunk of stream) {
-  merged = merged ? merged.concat(chunk) : chunk;
-}
-
-const failures = merged?.additional_kwargs.intermediate_failures as
-  OrchestrationError[] | undefined;
-console.log(failures?.map(f => `${f.location}: ${f.message}`).join('\n'));
-```
+When a fallback occurs, the `intermediate_failures` property on the response message's `additional_kwargs` object lists the failed attempts as [`OrchestrationError`](pathname:///api/v2/types/orchestration_src.OrchestrationError.html) objects.
+This property is present only when at least one configuration fails.
 
 ### Streaming
 
