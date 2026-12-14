@@ -251,11 +251,11 @@ importers:
         version: 4.0.1(supports-color@8.1.1)
     devDependencies:
       '@langchain/core':
-        specifier: 1.5.3
-        version: 1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+        specifier: 1.5.4
+        version: 1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
       '@langchain/langgraph':
         specifier: 1.7.7
-        version: 1.7.7(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
+        version: 1.7.7(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
       '@sap-ai-sdk/ai-api':
         specifier: canary
         version: 2.19.3-20261211011637.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -273,7 +273,7 @@ importers:
         version: 2.19.3-20261211011637.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@sap-ai-sdk/langchain':
         specifier: canary
-        version: 2.19.3-20261211011637.0(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(debug@4.4.3(supports-color@8.1.1))(langchain@1.6.11(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1))(supports-color@8.1.1)
+        version: 2.19.3-20261211011637.0(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(debug@4.4.3(supports-color@8.1.1))(langchain@1.6.11(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1))(supports-color@8.1.1)
       '@sap-ai-sdk/llm-batch':
         specifier: canary
         version: 2.19.3-20261211011637.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -312,7 +312,7 @@ importers:
         version: 2.1.0
       langchain:
         specifier: 1.6.11
-        version: 1.6.11(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1)
+        version: 1.6.11(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1)
       openai:
         specifier: 7.71.0
         version: 7.71.0(ws@8.23.1)(zod@4.6.7)
@@ -1731,8 +1731,8 @@ packages:
     peerDependencies:
       tslib: '2'
 
-  '@langchain/core@1.5.3':
-    resolution: {integrity: sha512-5uMp39XkiMICP5WttyeePxTs1J7cadvYTpTZGys4xa4qEFKqp7jvf5Ooh0lOLqWr3/c0cLCTVxHiiykmKZ6Ajg==}
+  '@langchain/core@1.5.4':
+    resolution: {integrity: sha512-q2uxvUAa0jI/P7keD2jD+3862D34hQJca4nSYT2/hlobNsp9aW3yGsqhYUCq8QjmbVN1bwrb89JZOsXOMNh7og==}
     engines: {node: '>=20'}
 
   '@langchain/langgraph-checkpoint@1.2.3':
@@ -9224,7 +9224,7 @@ snapshots:
       '@jsonjoy.com/codegen': 17.67.0(tslib@2.9.1)
       tslib: 2.9.1
 
-  '@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)':
+  '@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)':
     dependencies:
       '@cfworker/json-schema': 4.1.8
       '@standard-schema/spec': 1.1.0
@@ -9241,13 +9241,13 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
+  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))':
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
 
-  '@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
       '@langchain/protocol': 0.0.21
       '@types/json-schema': 7.0.15
       p-queue: 9.3.5
@@ -9256,11 +9256,11 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@langchain/langgraph@1.7.7(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)':
+  '@langchain/langgraph@1.7.7(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)':
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
-      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@langchain/core': 1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
+      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@langchain/protocol': 0.0.21
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
@@ -9554,9 +9554,9 @@ snapshots:
       - debug
       - supports-color
 
-  '@sap-ai-sdk/langchain@2.19.3-20261211011637.0(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(debug@4.4.3(supports-color@8.1.1))(langchain@1.6.11(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1))(supports-color@8.1.1)':
+  '@sap-ai-sdk/langchain@2.19.3-20261211011637.0(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(debug@4.4.3(supports-color@8.1.1))(langchain@1.6.11(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1))(supports-color@8.1.1)':
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/core': 1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
       '@sap-ai-sdk/ai-api': 2.19.3-20261211011637.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@sap-ai-sdk/core': 2.19.3-20261211011637.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@sap-ai-sdk/foundation-models': 2.19.3-20261211011637.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
@@ -9564,7 +9564,7 @@ snapshots:
       '@sap-cloud-sdk/connectivity': 4.10.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@sap-cloud-sdk/util': 4.10.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
     optionalDependencies:
-      langchain: 1.6.11(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1)
+      langchain: 1.6.11(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1)
     transitivePeerDependencies:
       - debug
       - supports-color
@@ -12397,11 +12397,11 @@ snapshots:
 
   kuler@2.0.0: {}
 
-  langchain@1.6.11(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1):
+  langchain@1.6.11(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(ws@8.23.1):
     dependencies:
-      '@langchain/core': 1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
-      '@langchain/langgraph': 1.7.7(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
+      '@langchain/core': 1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
+      '@langchain/langgraph': 1.7.7(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1))
       langsmith: 0.14.4(openai@7.71.0(ws@8.23.1)(zod@4.6.7))(ws@8.23.1)
       zod: 4.6.7
     transitivePeerDependencies:
