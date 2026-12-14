@@ -166,8 +166,7 @@ const response = await new OrchestrationClient(orchestrationConfigs).invoke([
 ]);
 
 const failures = response.additional_kwargs.intermediate_failures as
-  | OrchestrationError[]
-  | undefined;
+  OrchestrationError[] | undefined;
 console.log(failures?.map(f => `${f.location}: ${f.message}`).join('\n'));
 ```
 
@@ -190,8 +189,7 @@ for await (const chunk of stream) {
 }
 
 const failures = merged?.additional_kwargs.intermediate_failures as
-  | OrchestrationError[]
-  | undefined;
+  OrchestrationError[] | undefined;
 console.log(failures?.map(f => `${f.location}: ${f.message}`).join('\n'));
 ```
 
