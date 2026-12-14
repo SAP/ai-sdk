@@ -101,6 +101,9 @@ The following models are deprecated in SAP Cloud SDK for AI and should not be us
 | `sap-rpt-1-large`                    | `sap-rpt-1.6-large`                                |
 | `sap-rpt-1.5`                        | `sap-rpt-1.6`                                      |
 | `sap-rpt-1.5-large`                  | `sap-rpt-1.6-large`                                |
+| `gpt-5`                              |                                                    |
+| `gpt-5-mini`                         |                                                    |
+| `gpt-5-nano`                         |                                                    |
 
 ## Contribute, Support and Feedback[​](#contribute-support-and-feedback "Direct link to Contribute, Support and Feedback")
 
