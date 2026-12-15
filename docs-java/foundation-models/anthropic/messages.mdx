@@ -123,9 +123,7 @@ String text = message.content().stream()
     .collect(Collectors.joining());
 ```
 
-Note: even though `.model(...)` duplicates the one defined for deployment and is discarder on the
-http transport level, it is required by original Anthropic `MessageCreateParams.builder`. This is
-informed choice and tradeoff to support original Anthropic SDK "as is"
+Note: even though `MessageCreateParams.builder().model(...)` duplicates `AiCoreAnthropicClient.forModel(...)` and is discarded on the http transport level, it is required by original Anthropic `MessageCreateParams.builder`. This is an informed choice and tradeoff to support the original Anthropic SDK "as is".
 
 ## Streaming
 
@@ -151,9 +149,7 @@ try (var stream = AiCoreAnthropicClient.forModel(CLAUDE_45_SONNET)
 }
 ```
 
-Note: even though `.model(...)` duplicates the one defined for deployment and is discarder on the
-http transport level, it is required by original Anthropic `MessageCreateParams.builder`. This is
-informed choice and tradeoff to support original Anthropic SDK "as is"
+Note: even though `MessageCreateParams.builder().model(...)` duplicates `AiCoreAnthropicClient.forModel(...)` and is discarded on the http transport level, it is required by original Anthropic `MessageCreateParams.builder`. This is an informed choice and tradeoff to support the original Anthropic SDK "as is".
 
 ## Using a Custom Resource Group
 
