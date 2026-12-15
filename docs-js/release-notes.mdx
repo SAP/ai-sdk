@@ -13,6 +13,14 @@ keywords:
 <!-- vale off -->
 <!-- This line is used for our release notes automation -->
 
+## 2.19.2 - December 09, 2026
+
+### Fixed Issues
+
+- [ai-api] Re-export `resolveDeploymentUrl()`, which was unintentionally removed from the public API in v2.19.0, and deprecate it.
+  Use `getFoundationModelDeploymentUrl()` or `getOrchestrationDeploymentUrl()` instead.
+- [core] Reject `backoff.baseIntervalMs` and `maxIntervalMs` values above Node's maximum timer delay in `waitUntilDone`, consistent with the existing `timeoutMs` check, instead of clamping them later.
+
 ## 2.19.1 - December 04, 2026
 
 ### Fixed Issues
@@ -36,7 +44,6 @@ keywords:
 - [core] Add `waitUntilDone` and `poll` async polling helpers for long-running `202` calls, with automatic `Location` polling when `statusRequest` is omitted.
 - [orchestration] Add `max_completion_tokens` to `LlmModelParams`.
   `max_tokens` is deprecated in favor of `max_completion_tokens`, matching the Orchestration Service guidance.
-- [tabpfn] Add beta TabPFN package with a client for tabular prediction via in-context learning.
 
 ### Fixed Issues
 
@@ -54,6 +61,7 @@ keywords:
 - [orchestration] Add `buildGraniteGuardian41Filter()` to build an IBM Granite Guardian 4.1 content filter.
   Like the deprecated Llama Guard filter, it is a SAP-hosted content filter for the orchestration service.
 - [prompt-registry] prompt-registry: updated generated client to latest spec
+- [tabpfn] Add beta TabPFN package with a client for tabular prediction via in-context learning.
 
 ### Fixed Issues
 
