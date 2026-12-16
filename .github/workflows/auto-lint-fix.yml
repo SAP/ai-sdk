@@ -7,29 +7,25 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   fix-lint:
+    name: Fix lint findings
     if: github.event.pull_request.user.type != 'Bot' && !github.event.pull_request.head.repo.fork
     runs-on: ubuntu-latest
     permissions:
-      contents: read # all write operations use app token
+      contents: write # Required to push lint fixes to same-repository PR branches.
     steps:
-      - name: Generate GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@v3.4.0
-        with:
-          client-id: ${{ secrets.SAP_AI_SDK_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.SAP_AI_SDK_BOT_PRIVATE_KEY }}
-          owner: SAP
-          repositories: ai-sdk
-          permission-contents: write
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.ref }}
-          token: ${{ steps.app-token.outputs.token }}
-          persist-credentials: true
+          # Required for git push below; this job does not upload workspace artifacts.
+          persist-credentials: true # zizmor: ignore[artipacked]
       - name: Set up pnpm and Node
         uses: pnpm/setup@v3.2.0
         with:

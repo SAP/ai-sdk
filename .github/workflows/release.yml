@@ -5,11 +5,18 @@ on:
     branches: [main]
   workflow_dispatch: 
 
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
+    name: Release documentation
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # Required to push documentation to the GitHub Pages branch.
     steps:
       - uses: actions/checkout@v7.0.1
         with:
