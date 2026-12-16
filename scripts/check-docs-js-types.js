@@ -14,6 +14,9 @@ import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
+// The TypeScript 6 wrapper delegates to another package, which owns the libs.
+const tsLibDirectory = dirname(ts.getDefaultLibFilePath({}));
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(__dirname, '..');
 const docsDir = join(repoRoot, 'docs-js');
@@ -60,7 +63,8 @@ async function main() {
   const twoslasher = createTwoslasher({
     vfsRoot: repoRoot,
     compilerOptions: options,
-    extraFiles: { 'package.json': '{"type":"module"}' }
+    extraFiles: { 'package.json': '{"type":"module"}' },
+    tsLibDirectory
   });
 
   const results = await Promise.all(

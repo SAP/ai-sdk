@@ -1,0 +1,28 @@
+# Supply-chain hardening (inspired by the main ai-sdk-js repo).
+minimumReleaseAge: 5760 # 4-day quarantine before a new release is installable
+minimumReleaseAgeExclude:
+  - '@sap-ai-sdk/*' # daily canary, must not be delayed
+blockExoticSubdeps: true
+trustPolicy: no-downgrade
+shellEmulator: true
+autoDedupe: true
+dedupeInjectedDeps: true
+dedupePeerDependents: true
+lockfile:
+  includeResolutionSettings: true
+
+# Build scripts stay blocked; no dependency here needs one.
+# ⚠️ Never set an age-excluded package (@sap-ai-sdk/*) to `true`: zero quarantine
+# + an allowed install script = install-time RCE from a hijacked publish.
+allowBuilds:
+  core-js: false
+  '@tanstack/react-table': false
+
+# Docusaurus resolves swizzled theme components + webpack's cache against
+# transitive deps pnpm's isolated store hides.
+# https://pnpm.io/settings/node-modules#publichoistpattern
+publicHoistPattern:
+  - '*docusaurus*'
+  - '@docsearch/*'
+  - '*prettier*'
+  - 'webpack'

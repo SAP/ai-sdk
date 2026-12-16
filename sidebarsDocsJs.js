@@ -49,6 +49,7 @@ export default {
       label: 'AI Core Services',
       items: [
         'ai-core/ai-api',
+        'ai-core/model-discovery',
         'ai-core/document-grounding',
         'ai-core/prompt-registry',
         'ai-core/batch'
@@ -59,6 +60,7 @@ export default {
       label: 'Tabular AI',
       items: [
         'tabular-ai/rpt',
+        'tabular-ai/tabpfn',
         'tabular-ai/context-registry',
         'tabular-ai/tabular-orchestration'
       ]

@@ -6,6 +6,7 @@ export default {
       label: 'Examples',
       items: [
         'examples/gen-ai-hub',
+        'examples/model-discovery',
         'examples/streaming',
         'examples/prompt-registry',
         'examples/orchestration-service',
