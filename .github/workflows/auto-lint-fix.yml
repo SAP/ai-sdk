@@ -7,6 +7,8 @@ on:
 
 permissions: {}
 
+cache-mode: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -30,6 +32,7 @@ jobs:
         with:
           runtime: node@26
           cache: true
+          save-cache: false
           require-lockfile: true
       - run: pnpm lint:fix
       - name: Check for lint fixes
