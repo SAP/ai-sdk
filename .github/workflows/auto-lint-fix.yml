@@ -17,15 +17,14 @@ jobs:
     if: github.event.pull_request.user.type != 'Bot' && !github.event.pull_request.head.repo.fork
     runs-on: ubuntu-latest
     permissions:
-      contents: write # Required to push lint fixes to same-repository PR branches.
+      contents: write # Required to create lint-fix commits on same-repository PR branches.
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.ref }}
-          # Required for git push below; this job does not upload workspace artifacts.
-          persist-credentials: true # zizmor: ignore[artipacked]
+          persist-credentials: false
       - name: Set up pnpm and Node
         uses: pnpm/setup@v3.2.0
         with:
@@ -33,15 +32,50 @@ jobs:
           cache: true
           require-lockfile: true
       - run: pnpm lint:fix
-      - name: Commit changes if needed
-        env:
-          BOT_EMAIL: ${{ vars.SAP_AI_SDK_BOT_EMAIL }}
-          BOT_NAME: ${{ vars.SAP_AI_SDK_BOT_NAME }}
+      - name: Check for lint fixes
+        id: lint-diff
         run: |
-          git config user.email "$BOT_EMAIL"
-          git config user.name "$BOT_NAME"
-          diff=`git diff`
-          if [ ! -z "$diff" ]; then
-            git commit -m "fix: Changes from lint" -a
-            git push
+          changed_paths=$(git diff --name-only --diff-filter=AMD HEAD --)
+          if [[ -n "$changed_paths" ]]; then
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Create signed commit
+        if: steps.lint-diff.outputs.has_changes == 'true'
+        uses: actions/github-script@v9.0.0
+        with:
+          script: |
+            const { execFileSync } = require('node:child_process');
+            const { readFileSync } = require('node:fs');
+
+            const git = (...args) => execFileSync('git', args, { encoding: 'utf8' });
+            const changedPaths = filter =>
+              git('diff', '--name-only', '--no-renames', `--diff-filter=${filter}`, '-z', 'HEAD', '--')
+                .split('\0')
+                .filter(Boolean);
+
+            const additions = changedPaths('AM').map(path => ({
+              path,
+              contents: readFileSync(path).toString('base64')
+            }));
+            const deletions = changedPaths('D').map(path => ({ path }));
+
+            const input = {
+              branch: {
+                repositoryNameWithOwner: `${context.repo.owner}/${context.repo.repo}`,
+                branchName: context.payload.pull_request.head.ref
+              },
+              expectedHeadOid: git('rev-parse', 'HEAD').trim(),
+              message: { headline: 'fix: Changes from lint' },
+              fileChanges: { additions, deletions }
+            };
+
+            const result = await github.graphql(`
+              mutation($input: CreateCommitOnBranchInput!) {
+                createCommitOnBranch(input: $input) {
+                  commit { url }
+                }
+              }
+            `, { input });
+            core.info(result.createCommitOnBranch.commit.url);
