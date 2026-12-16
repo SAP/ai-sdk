@@ -125,6 +125,33 @@ String text = message.content().stream()
 
 Note: even though `MessageCreateParams.builder().model(...)` duplicates `AiCoreAnthropicClient.forModel(...)` and is discarded on the http transport level, it is required by original Anthropic `MessageCreateParams.builder`. This is an informed choice and tradeoff to support the original Anthropic SDK "as is".
 
+## Asynchronous Message
+
+Use `messagesAsync()` to send a message without blocking the calling thread.
+It returns a `CompletableFuture<Message>` that completes once the response is available.
+
+```java
+import static com.sap.ai.sdk.foundationmodels.anthropic.AnthropicModel.CLAUDE_45_SONNET;
+
+CompletableFuture<Message> future = AiCoreAnthropicClient.forModel(CLAUDE_45_SONNET)
+    .messagesAsync()
+    .create(
+        MessageCreateParams.builder()
+            .model(CLAUDE_45_SONNET.name())
+            .maxTokens(1024)
+            .addUserMessage("What is the capital of France?")
+            .build());
+
+Message message = future.join();
+
+String text = message.content().stream()
+    .filter(ContentBlock::isText)
+    .map(b -> b.asText().text())
+    .collect(Collectors.joining());
+```
+
+Note: even though `MessageCreateParams.builder().model(...)` duplicates `AiCoreAnthropicClient.forModel(...)` and is discarded on the http transport level, it is required by original Anthropic `MessageCreateParams.builder`. This is an informed choice and tradeoff to support the original Anthropic SDK "as is".
+
 ## Streaming
 
 Use `createStreaming` to receive the response incrementally as server-sent events.
@@ -159,7 +186,8 @@ var client = AiCoreAnthropicClient.forModel(CLAUDE_45_SONNET, "my-resource-group
 
 ## Advanced Usage
 
-`AiCoreAnthropicClient.forModel(...).messages()` returns a `MessageService` backed by the official Anthropic Java SDK.
+`AiCoreAnthropicClient.forModel(...).messages()` returns a `MessageService` backed by the official Anthropic Java SDK
+(`messagesAsync()` returns the asynchronous `MessageServiceAsync` equivalent).
 All features of the Anthropic Messages API are available — multi-turn conversations, system prompts, vision, tool use, and more.
 
 Refer to the [Anthropic Java SDK documentation](https://github.com/anthropics/anthropic-sdk-java) and the [Anthropic Messages API reference](https://docs.anthropic.com/en/api/messages) for the full range of options supported by `MessageCreateParams`.
