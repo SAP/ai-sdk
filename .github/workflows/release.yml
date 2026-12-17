@@ -3,13 +3,19 @@ name: Release Cloud SDK documentation
 on:
   push:
     branches: [main]
-  workflow_dispatch: 
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -20,11 +26,23 @@ jobs:
           runtime: node@26
           cache: false
           require-lockfile: true
+      - name: Build docs
+        run: pnpm build
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: ./build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Release Documentation to GitHub Pages
-        env:
-          GIT_USER: x-access-token
-          GIT_PASS: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          git config --global user.email "gh-actions@github.com"
-          git config --global user.name "gh-actions"
-          pnpm docusaurus deploy
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
