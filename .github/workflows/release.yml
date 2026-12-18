@@ -13,11 +13,13 @@ concurrency:
 
 jobs:
   build:
+    name: Build documentation
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v7.0.1
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Set up pnpm and Node
@@ -34,11 +36,12 @@ jobs:
           path: ./build
 
   deploy:
+    name: Deploy documentation
     needs: build
     runs-on: ubuntu-latest
     permissions:
-      pages: write
-      id-token: write
+      pages: write # Required to deploy documentation to GitHub Pages.
+      id-token: write # Required to authenticate the GitHub Pages deployment via OIDC.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

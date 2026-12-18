@@ -6,8 +6,13 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   checks:
+    name: Check documentation
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -21,14 +26,15 @@ jobs:
         id: changed-files
         env:
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          all_files=$(gh pr view ${{ github.event.pull_request.number }} --json files --jq '.files.[] | select(.additions > 0) | .path')
+          all_files=$(gh pr view "$PR_NUMBER" --json files --jq '.files.[] | select(.additions > 0) | .path')
           changed_files="${all_files//$'\n'/,}"
 
           echo "[DEBUG] Following files have been changed: $changed_files"
           echo "changed-files=$changed_files" >> "$GITHUB_OUTPUT"
 
-          docs_js_changed=$(gh pr view ${{ github.event.pull_request.number }} --json files --jq '[.files.[] | select((.path | startswith("docs-js/")) or .path == "package.json")] | length')
+          docs_js_changed=$(gh pr view "$PR_NUMBER" --json files --jq '[.files.[] | select((.path | startswith("docs-js/")) or .path == "package.json")] | length')
           echo "docs-js-changed=$docs_js_changed" >> "$GITHUB_OUTPUT"
       - name: Vale Linter
         # vale fails if the PR is too large, e.g. when updating API docs
@@ -62,6 +68,7 @@ jobs:
         run: pnpm check:docs-js-types
 
   build:
+    name: Build documentation
     runs-on: ubuntu-latest
     needs: [checks]
     permissions:
