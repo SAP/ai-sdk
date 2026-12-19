@@ -36,7 +36,7 @@ jobs:
         env:
           # Required
           GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-        uses: vale-cli/vale-action@v3.0.0
+        uses: vale-cli/vale-action@v3.0.1
         with:
           # version of 'vale' to use
           # see https://github.com/vale-cli/vale for all releases
