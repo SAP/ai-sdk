@@ -150,6 +150,11 @@ for await (const chunk of stream) {
 }
 ```
 
+### Inspecting Fallback Failures
+
+When a fallback occurs, the `intermediate_failures` property on the response message's `additional_kwargs` object lists the failed attempts as [`OrchestrationError`](pathname:///api/v2/types/orchestration_src.OrchestrationError.html) objects.
+This property is present only when at least one configuration fails.
+
 ### Streaming
 
 The client supports streaming responses for chat completion requests.
