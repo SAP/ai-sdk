@@ -689,6 +689,11 @@
 </dl>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="gen_ai_hub.proxy.GenAIHubProxyClient.models">
+<em class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">models</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../base/ai_api_client_sdk.models.model.html#ai_api_client_sdk.models.model.Model" title="ai_api_client_sdk.models.model.Model"><span class="pre">Model</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#gen_ai_hub.proxy.GenAIHubProxyClient.models" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gen_ai_hub.proxy.GenAIHubProxyClient.on_invalid_deployments">
 <span class="sig-name descname"><span class="pre">on_invalid_deployments</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ClassVar</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.client.html#gen_ai_hub.proxy.gen_ai_hub_proxy.client.InvalidDeploymentBehavior" title="gen_ai_hub.proxy.gen_ai_hub_proxy.client.InvalidDeploymentBehavior"><span class="pre">InvalidDeploymentBehavior</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'warn'</span></em><a class="headerlink" href="#gen_ai_hub.proxy.GenAIHubProxyClient.on_invalid_deployments" title="Link to this definition">¶</a></dt>
@@ -731,6 +736,20 @@
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p>List[<a class="reference internal" href="../base/ai_api_client_sdk.models.deployment.html#ai_api_client_sdk.models.deployment.Deployment" title="ai_api_client_sdk.models.deployment.Deployment">Deployment</a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gen_ai_hub.proxy.GenAIHubProxyClient.update_models">
+<span class="sig-name descname"><span class="pre">update_models</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">List</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="../base/ai_api_client_sdk.models.model.html#ai_api_client_sdk.models.model.Model" title="ai_api_client_sdk.models.model.Model"><span class="pre">Model</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#gen_ai_hub.proxy.GenAIHubProxyClient.update_models" title="Link to this definition">¶</a></dt>
+<dd><p>Update the list of models from the GenAI Hub.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>List of updated models.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>List[<a class="reference internal" href="../base/ai_api_client_sdk.models.model.html#ai_api_client_sdk.models.model.Model" title="ai_api_client_sdk.models.model.Model">Model</a>]</p>
 </dd>
 </dl>
 </dd></dl>
@@ -887,12 +906,14 @@ default to the <cite>proxy_clients</cite> catalog</p></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.init_client"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.init_client()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.model_config"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.model_config</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.model_post_init"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.model_post_init()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.models"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.models</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.on_invalid_deployments"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.on_invalid_deployments</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.request_header"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.request_header</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.select_deployment"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.select_deployment()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.set_default_values"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.set_default_values()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.set_headers_addition"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.set_headers_addition()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.update_deployments"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.update_deployments()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.update_models"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.update_models()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.base_url"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.base_url</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.auth_url"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.auth_url</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.gen_ai_hub_proxy.html#gen_ai_hub.proxy.gen_ai_hub_proxy.GenAIHubProxyClient.client_id"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.client_id</span></code></a></li>
@@ -921,6 +942,24 @@ default to the <cite>proxy_clients</cite> catalog</p></li>
 <li class="toctree-l1"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html">gen_ai_hub.proxy.langchain package</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.init_llm"><code class="docutils literal notranslate"><span class="pre">init_llm()</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.init_embedding_model"><code class="docutils literal notranslate"><span class="pre">init_embedding_model()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.AsyncOpenAIClient"><code class="docutils literal notranslate"><span class="pre">AsyncOpenAIClient</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.__init__"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.model_config"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.model_config</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.model_post_init"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.model_post_init()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.validate_environment"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.validate_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.model_name"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.model_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.openai_api_version"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.openai_api_version</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI"><code class="docutils literal notranslate"><span class="pre">OpenAI</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.__init__"><code class="docutils literal notranslate"><span class="pre">OpenAI.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.model_config"><code class="docutils literal notranslate"><span class="pre">OpenAI.model_config</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.validate_environment"><code class="docutils literal notranslate"><span class="pre">OpenAI.validate_environment()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.model_name"><code class="docutils literal notranslate"><span class="pre">OpenAI.model_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.openai_api_version"><code class="docutils literal notranslate"><span class="pre">OpenAI.openai_api_version</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAIClient"><code class="docutils literal notranslate"><span class="pre">OpenAIClient</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAIEmbeddings"><code class="docutils literal notranslate"><span class="pre">OpenAIEmbeddings</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAIEmbeddings.__init__"><code class="docutils literal notranslate"><span class="pre">OpenAIEmbeddings.__init__()</span></code></a></li>
@@ -933,38 +972,16 @@ default to the <cite>proxy_clients</cite> catalog</p></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAIEmbeddings.input_type"><code class="docutils literal notranslate"><span class="pre">OpenAIEmbeddings.input_type</span></code></a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.AsyncOpenAIClient"><code class="docutils literal notranslate"><span class="pre">AsyncOpenAIClient</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.__init__"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.__init__()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.model_config"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.model_config</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.validate_environment"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.validate_environment()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.model_name"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.model_name</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatOpenAI.openai_api_version"><code class="docutils literal notranslate"><span class="pre">ChatOpenAI.openai_api_version</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.__init__"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.__init__()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.model_config"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.model_config</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.client"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.client</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.region_name"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.region_name</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.credentials_profile_name"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.credentials_profile_name</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.aws_access_key_id"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.aws_access_key_id</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.aws_secret_access_key"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.aws_secret_access_key</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.aws_session_token"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.aws_session_token</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.model_id"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.model_id</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.model_kwargs"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.model_kwargs</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.provider"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.provider</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.endpoint_url"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.endpoint_url</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.normalize"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.normalize</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.dimensions"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.dimensions</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.config"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.config</span></code></a></li>
-</ul>
-</li>
 <li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.AICoreBedrockBaseModel"><code class="docutils literal notranslate"><span class="pre">AICoreBedrockBaseModel</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.AICoreBedrockBaseModel.__init__"><code class="docutils literal notranslate"><span class="pre">AICoreBedrockBaseModel.__init__()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.AICoreBedrockBaseModel.get_corresponding_model_id"><code class="docutils literal notranslate"><span class="pre">AICoreBedrockBaseModel.get_corresponding_model_id()</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.AICoreBedrockBaseModel.model_config"><code class="docutils literal notranslate"><span class="pre">AICoreBedrockBaseModel.model_config</span></code></a></li>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.AICoreBedrockBaseModel.validate_environment"><code class="docutils literal notranslate"><span class="pre">AICoreBedrockBaseModel.validate_environment()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.__init__"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.BedrockEmbeddings.model_config"><code class="docutils literal notranslate"><span class="pre">BedrockEmbeddings.model_config</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.ChatBedrock"><code class="docutils literal notranslate"><span class="pre">ChatBedrock</span></code></a><ul>
@@ -996,14 +1013,6 @@ default to the <cite>proxy_clients</cite> catalog</p></li>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.GoogleGenerativeAIEmbeddings"><code class="docutils literal notranslate"><span class="pre">GoogleGenerativeAIEmbeddings</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.GoogleGenerativeAIEmbeddings.model_config"><code class="docutils literal notranslate"><span class="pre">GoogleGenerativeAIEmbeddings.model_config</span></code></a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI"><code class="docutils literal notranslate"><span class="pre">OpenAI</span></code></a><ul>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.__init__"><code class="docutils literal notranslate"><span class="pre">OpenAI.__init__()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.model_config"><code class="docutils literal notranslate"><span class="pre">OpenAI.model_config</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.validate_environment"><code class="docutils literal notranslate"><span class="pre">OpenAI.validate_environment()</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.model_name"><code class="docutils literal notranslate"><span class="pre">OpenAI.model_name</span></code></a></li>
-<li class="toctree-l3"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#gen_ai_hub.proxy.langchain.OpenAI.openai_api_version"><code class="docutils literal notranslate"><span class="pre">OpenAI.openai_api_version</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="gen_ai_hub.proxy.langchain.html#submodules">Submodules</a><ul>
@@ -1172,12 +1181,14 @@ default to the <cite>proxy_clients</cite> catalog</p></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.init_client"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.init_client()</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.model_config"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.model_config</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.model_post_init"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.model_post_init()</span></code></a></li>
+<li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.models"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.models</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.on_invalid_deployments"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.on_invalid_deployments</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.request_header"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.request_header</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.select_deployment"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.select_deployment()</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.set_default_values"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.set_default_values()</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.set_headers_addition"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.set_headers_addition()</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.update_deployments"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.update_deployments()</span></code></a></li>
+<li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.update_models"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.update_models()</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.base_url"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.base_url</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.auth_url"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.auth_url</span></code></a></li>
 <li><a class="reference internal" href="#gen_ai_hub.proxy.GenAIHubProxyClient.client_id"><code class="docutils literal notranslate"><span class="pre">GenAIHubProxyClient.client_id</span></code></a></li>
