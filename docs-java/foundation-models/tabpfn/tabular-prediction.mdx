@@ -1,0 +1,263 @@
+---
+id: tabular-prediction
+title: Tabular Prediction
+hide_title: false
+hide_table_of_contents: false
+description: How to use the SAP AI SDK for Java to perform tabular classification and regression using TabPFN models deployed on SAP AI Core.
+keywords:
+  - sap
+  - cloud
+  - sdk
+  - ai
+  - tabpfn
+---
+
+## Introduction
+
+This guide demonstrates how to use the SAP AI SDK for Java to perform tabular classification and regression using TabPFN models deployed on SAP AI Core.
+Refer to the [official SAP AI Core documentation](https://help.sap.com/docs/sap-ai-core/generative-ai-hub/tabpfn) for more details.
+
+:::warning
+All classes under any of the `...generated` package are generated from an OpenAPI specification.
+This means that these model and API classes are not guaranteed to be stable and may change with future releases.
+They are safe to use, but may require updates even in minor releases.
+:::
+
+## Prerequisites
+
+Before using the AI Core module, ensure that you have met all the general requirements outlined in the [overview](../../overview.mdx#general-requirements).
+Additionally, include the necessary Maven dependency in your project.
+
+### Maven Dependencies
+
+Add the following dependency to your `pom.xml` file:
+
+```xml
+<dependencies>
+    <dependency>
+        <groupId>com.sap.ai.sdk.foundationmodels</groupId>
+        <artifactId>tabpfn</artifactId>
+        <version>${ai-sdk.version}</version>
+    </dependency>
+</dependencies>
+```
+
+See [an example pom in our Spring Boot application](https://github.com/SAP/ai-sdk-java/tree/main/sample-code/spring-app/pom.xml)
+
+## Usage
+
+In addition to the prerequisites above, we assume you have already set up the following to carry out the examples in this guide:
+
+<!-- prettier-ignore-start-->
+
+- **A Deployed TabPFN Model in SAP AI Core**
+
+  - Refer
+    to [How to deploy a model to AI Core](https://help.sap.com/docs/sap-ai-core/sap-ai-core-service-guide/create-deployment-for-generative-ai-model-in-sap-ai-core)
+    for setup instructions.
+  - <details>
+    <summary>Example deployed model from the AI Core <code>/deployments</code> endpoint</summary>
+
+    ```json
+    {
+      "id": "d7e9fa12cbc4e5f2",
+      "createdAt": "2026-01-14T06:29:33Z",
+      "modifiedAt": "2026-01-14T06:29:33Z",
+      "status": "RUNNING",
+      "details": {
+        "scaling": {
+          "backendDetails": {},
+          "backend_details": {}
+        },
+        "resources": {
+          "backendDetails": {
+            "model": {
+              "name": "tabpfn-3.5-plus",
+              "version": "latest"
+            }
+          },
+          "backend_details": {
+            "model": {
+              "name": "tabpfn-3.5-plus",
+              "version": "latest"
+            }
+          }
+        }
+      },
+      "scenarioId": "foundation-models",
+      "configurationId": "7a3b1c9d-5e2f-4g8h-0i1j-2k3l4m5n6o7p",
+      "latestRunningConfigurationId": "7a3b1c9d-5e2f-4g8h-0i1j-2k3l4m5n6o7p",
+      "lastOperation": "CREATE",
+      "targetStatus": "RUNNING",
+      "submissionTime": "2026-01-14T06:30:08Z",
+      "startTime": "2026-01-14T06:31:44Z",
+      "configurationName": "tabpfn-3.5-plus",
+      "deploymentUrl": "https://api.ai.intprod-eu12.eu-central-1.aws.ml.hana.ondemand.com/v2/inference/deployments/d7e9fa12cbc4e5f2"
+    }
+    ```
+    </details>
+
+<!-- prettier-ignore-end-->
+
+TabPFN operates differently from language models: instead of generating text, it takes labeled training data (`xTrain`, `yTrain`) and unlabeled test data (`xTest`) in a single request, and returns predictions for the test rows.
+
+Each row in `xTrain` and `xTest` is a `List<Object>` of feature values.
+Feature values may be `Integer`, `Boolean`, `String`, or any `Number`.
+`yTrain` contains the target values — class labels for classification or numeric values for regression.
+
+Use `TabPfnClient.forModel()` to resolve a running deployment and obtain a `TabPfnClassifier` or `TabPfnRegressor`.
+
+## Classification
+
+### Predict Class Labels
+
+Predict a discrete class label for each test row.
+
+```java
+var xTrain = List.of(
+    List.of(1.4, 0.2),
+    List.of(4.7, 1.4),
+    List.of(6.0, 2.5));
+var yTrain = List.of((Object) 0, 1, 2);
+var xTest = List.of(
+    List.of(1.5, 0.3),
+    List.of(5.8, 2.2));
+
+PredictResponse response =
+    TabPfnClient.forModel(TabPfnModel.TABPFN_35_PLUS)
+        .classifier()
+        .predict(xTrain, yTrain, xTest);
+
+var prediction = (PredictResponsePrediction.ListOfObjects) response.getPrediction();
+List<Object> labels = prediction.values(); // e.g. [0, 2]
+```
+
+### Predict Class Probabilities
+
+Retrieve a probability vector over all classes for each test row.
+
+```java
+PredictResponse response =
+    TabPfnClient.forModel(TabPfnModel.TABPFN_35_PLUS)
+        .classifier()
+        .predictProbabilities(xTrain, yTrain, xTest);
+
+var prediction = (PredictResponsePrediction.ListOfListOfObjects) response.getPrediction();
+List<List<Object>> probas = prediction.values();
+// e.g. [[0.9, 0.05, 0.05], [0.1, 0.1, 0.8]]
+```
+
+## Regression
+
+### Predict Mean Values
+
+Predict a continuous mean value for each test row.
+
+```java
+var xTrain = List.of(
+    List.of(1.0, 2.0),
+    List.of(3.0, 4.0));
+var yTrain = List.of((Number) 1.5, 3.5);
+var xTest = List.of(List.of(1.5, 2.5));
+
+PredictResponse response =
+    TabPfnClient.forModel(TabPfnModel.TABPFN_35_PLUS)
+        .regressor()
+        .predict(xTrain, yTrain, xTest);
+
+var prediction = (PredictResponsePrediction.ListOfObjects) response.getPrediction();
+List<Object> means = prediction.values(); // e.g. [2.1]
+```
+
+### Predict Quantiles
+
+Request multiple quantile predictions per test row to obtain uncertainty estimates.
+
+```java
+PredictResponse response =
+    TabPfnClient.forModel(TabPfnModel.TABPFN_35_PLUS)
+        .regressor()
+        .predictQuantiles(xTrain, yTrain, xTest, List.of(0.1, 0.5, 0.9));
+
+var prediction = (PredictResponsePrediction.ListOfListOfObjects) response.getPrediction();
+List<List<Object>> quantiles = prediction.values();
+// e.g. [[1.2, 2.1, 3.0]] — [p10, p50, p90] for the first test row
+```
+
+## Configuration
+
+Both `TabPfnClassifier` and `TabPfnRegressor` expose optional configuration via a fluent API.
+
+| Option | Classifier | Regressor | Description |
+|---|---|---|---|
+| `nEstimators(Integer)` | yes | yes | Ensemble size |
+| `fitMode(TabPfnFitMode)` | yes | yes | Fit strategy (see below) |
+| `randomState(Integer)` | yes | yes | Random seed for reproducibility |
+| `balanceProbabilities(Boolean)` | yes | — | Balance predicted class probabilities |
+
+```java
+PredictResponse response =
+    TabPfnClient.forModel(TabPfnModel.TABPFN_35_PLUS)
+        .classifier()
+        .nEstimators(32)
+        .randomState(42)
+        .balanceProbabilities(true)
+        .fitMode(TabPfnFitMode.BATCHED)
+        .predict(xTrain, yTrain, xTest);
+```
+
+### Fit Modes
+
+`TabPfnFitMode` controls how the model is fitted during each request:
+
+| Value | Description |
+|---|---|
+| `LOW_MEMORY` | Minimize memory usage |
+| `FIT_PREPROCESSORS` | Fit preprocessing steps only |
+| `BATCHED` | Fit in batches |
+| `FIT_WITH_CACHE` | Fit and cache the model server-side for reuse |
+
+## Server-Side Model Caching
+
+Using `TabPfnFitMode.FIT_WITH_CACHE` causes the server to persist the fitted model and return a `model_id`.
+Subsequent requests can skip the training data entirely by calling `predictWithCachedModel()`.
+
+```java
+// First call: fit and cache the model
+PredictResponse firstResponse =
+    TabPfnClient.forModel(TabPfnModel.TABPFN_35_PLUS)
+        .regressor()
+        .fitMode(TabPfnFitMode.FIT_WITH_CACHE)
+        .predict(xTrain, yTrain, xTest);
+
+String modelId = (String) firstResponse.getCustomField("model_id");
+
+// Subsequent calls: reuse the cached model without resending training data
+PredictResponse cachedResponse =
+    TabPfnClient.forModel(TabPfnModel.TABPFN_35_PLUS)
+        .regressor()
+        .predictWithCachedModel(modelId, newXTest);
+```
+
+## Custom Resource Group
+
+By default, `TabPfnClient.forModel()` looks for a deployment in the `default` resource group.
+Pass a resource group name as the second argument to target a different one.
+
+```java
+TabPfnClient.forModel(TabPfnModel.TABPFN_35_PLUS, "my-resource-group")
+    .classifier()
+    .predict(xTrain, yTrain, xTest);
+```
+
+## Custom Model Version
+
+Use `withVersion()` to pin a specific model version instead of the default.
+
+```java
+TabPfnClient.forModel(TabPfnModel.TABPFN_35_PLUS.withVersion("3.5"))
+    .classifier()
+    .predict(xTrain, yTrain, xTest);
+```
+
+Please find more examples in [the sample application](https://github.com/SAP/ai-sdk-java/tree/main/sample-code/spring-app/src/main/java/com/sap/ai/sdk/app/services/TabPfnService.java).
