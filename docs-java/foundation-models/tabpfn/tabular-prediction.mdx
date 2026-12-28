@@ -188,12 +188,12 @@ List<List<Object>> quantiles = prediction.values();
 
 Both `TabPfnClassifier` and `TabPfnRegressor` expose optional configuration via a fluent API.
 
-| Option | Classifier | Regressor | Description |
-|---|---|---|---|
-| `nEstimators(Integer)` | yes | yes | Ensemble size |
-| `fitMode(TabPfnFitMode)` | yes | yes | Fit strategy (see below) |
-| `randomState(Integer)` | yes | yes | Random seed for reproducibility |
-| `balanceProbabilities(Boolean)` | yes | — | Balance predicted class probabilities |
+| Option                          | Classifier | Regressor | Description                           |
+| ------------------------------- | ---------- | --------- | ------------------------------------- |
+| `nEstimators(Integer)`          | yes        | yes       | Ensemble size                         |
+| `fitMode(TabPfnFitMode)`        | yes        | yes       | Fit strategy (see below)              |
+| `randomState(Integer)`          | yes        | yes       | Random seed for reproducibility       |
+| `balanceProbabilities(Boolean)` | yes        | —         | Balance predicted class probabilities |
 
 ```java
 PredictResponse response =
@@ -210,12 +210,12 @@ PredictResponse response =
 
 `TabPfnFitMode` controls how the model is fitted during each request:
 
-| Value | Description |
-|---|---|
-| `LOW_MEMORY` | Minimize memory usage |
-| `FIT_PREPROCESSORS` | Fit preprocessing steps only |
-| `BATCHED` | Fit in batches |
-| `FIT_WITH_CACHE` | Fit and cache the model server-side for reuse |
+| Value               | Description                                   |
+| ------------------- | --------------------------------------------- |
+| `LOW_MEMORY`        | Minimize memory usage                         |
+| `FIT_PREPROCESSORS` | Fit preprocessing steps only                  |
+| `BATCHED`           | Fit in batches                                |
+| `FIT_WITH_CACHE`    | Fit and cache the model server-side for reuse |
 
 ## Server-Side Model Caching
 
