@@ -1,4 +1,38 @@
 # Release Notes
+## gen-v7.6.0 (2026-12-10)
+
+### Features
+
+- Added model discovery endpoint
+
+### Bugfixes
+
+- Fixed the eager-import issue with the langchain providers
+- Upgraded langchain-classic to ~=1.1.0
+- Upgraded langchain to 1.5.2
+- Upgraded langchain-aws to 1.10.0
+- Upgraded langchain-openai to 1.8.5
+- Upgraded google-genai to ~=2.34.0
+- Updated zizmor action
+
+## gen-v7.5.0 (2026-11-26)
+
+### Features
+
+- Added support for IBM Granite Guardian 4.1 content filter in Orchestration Service V2
+- Added support for dropping unsupported LLM parameters in Orchestration Service V2 (`drop_unsupported_params`)
+- Added provider-specific fields to `LLMChoice` and streaming choices in Orchestration Service V2
+- Added support for config overrides via partial configurations (`config_ref`) in Orchestration Service V2
+- Made `prompt` optional in `PromptTemplatingModuleConfig` (use `messages_history` at inference time instead)
+- Added support for data masking of file inputs in Orchestration Service V2
+- Added support for file content in `UserMessage` in Orchestration Service V2
+- Added support for RPT client v1.5 and v1.6 with explainability, confidence intervals, top k predictions, deep context mode, and additional data types
+
+### Bugfixes
+
+- Upgraded dependencies
+- Fixed issues with langchain-google-genai AsyncClient
+- Added missing defaults to ReasoningBlock for Orchestration V2
 
 ## gen-v7.4.1 (2026-09-23)
 
