@@ -26,6 +26,11 @@ export default {
           type: 'category',
           label: 'SAP RPT',
           items: ['foundation-models/sap-rpt/table-completion']
+        },
+        {
+          type: 'category',
+          label: 'TabPFN',
+          items: ['foundation-models/tabpfn/tabular-prediction']
         }
       ]
     },
