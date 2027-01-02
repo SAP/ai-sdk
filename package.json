@@ -62,7 +62,7 @@
     "@sap-cloud-sdk/resilience": "4.10.0",
     "@types/node": "24.19.5",
     "assert": "2.1.0",
-    "langchain": "1.6.14",
+    "langchain": "1.6.16",
     "openai": "7.82.1",
     "oxlint": "1.100.0",
     "prettier": "3.10.3",
